@@ -5776,17 +5776,12 @@
       }
     },
     "2b80f5a0a843": {
-      "fix_commit": "01ce94d5391c58e12774dce0e4f1ef0df1f79a41",
-      "fix_shipped": {
-        "2026.11.1": true
-      },
-      "fixed_in": "2026.06.0-RC_2",
       "last_updated": "2026-11-30",
-      "notes": "",
+      "notes": "Crash is inside QMenu::exec nested event loop; the 2026.11.1 report aborts in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Earlier #14174 fix was a different crash at the same menu site. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
-        "number": 14174,
-        "state": "CLOSED",
-        "url": "https://github.com/OPM/ResInsight/issues/14174"
+        "number": 15033,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/issues/15033"
       },
       "pr": null,
       "representative_stack": [
@@ -5803,7 +5798,7 @@
         "RiuPlotMainWindow::customMenuRequested"
       ],
       "signature_id": "2b80f5a0a843",
-      "status": "resolved",
+      "status": "linked",
       "top_frame": "RiuPlotMainWindow::customMenuRequested",
       "weeks": {
         "2026-05-29": {
@@ -9031,8 +9026,12 @@
     },
     "4647c10c3ee5": {
       "last_updated": "2026-11-30",
-      "notes": "",
-      "opm_issue": null,
+      "notes": "Abort inside Qt QRhi::endFrame (rhiFlush during widget repaint) while the non-native QFileDialog::getExistingDirectory runs from RicImportGridAndSummaryEnsembleDialog::slotBrowseClicked; no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
+      "opm_issue": {
+        "number": 15033,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/issues/15033"
+      },
       "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -9058,7 +9057,7 @@
         "caf::CmdFeature::actionTriggered"
       ],
       "signature_id": "4647c10c3ee5",
-      "status": "new",
+      "status": "linked",
       "top_frame": "RiuFileDialogTools::getExistingDirectory",
       "weeks": {
         "2026-11-27": {
@@ -13407,6 +13406,11 @@
       }
     },
     "6eb7c64d280f": {
+      "fix_commit": "dd16739a37cb54825e86c0d0000c0e669614d736",
+      "fix_shipped": {
+        "2026.11.1": true
+      },
+      "fixed_in": "2026.06.2-dev.02",
       "last_updated": "2026-11-30",
       "notes": "",
       "opm_issue": {
@@ -17607,7 +17611,7 @@
     },
     "9ead218e17a7": {
       "last_updated": "2026-11-30",
-      "notes": "",
+      "notes": "Crash at RivGridPartMgr::updateCellEdgeResultColor (m_surfaceFaces->setEffect, cvf::ref<Effect>::swap on Part::m_effects[0]) during animation timer frame change in 2026.11.1; 2 reports. m_surfaceFaces is null-checked and the effect from createCellEdgeEffect is a ref-counted value, so no unguarded null/out-of-range access is visible; fault implies a dangling Part or heap corruption. Uncertain because there is no reproducer and the cause cannot be established from the stack.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -17634,7 +17638,7 @@
         "RimEclipseView::onUpdateDisplayModelForCurrentTimeStep"
       ],
       "signature_id": "9ead218e17a7",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "cvf::ref<cvf::Effect>::swap",
       "weeks": {
         "2026-11-27": {
@@ -22456,8 +22460,12 @@
     },
     "cd35d3fa6bc1": {
       "last_updated": "2026-11-30",
-      "notes": "",
-      "opm_issue": null,
+      "notes": "Crash is inside QMenu::exec nested event loop in RiuRelativePermeabilityPlotPanel::contextMenuEvent (menu.exec is the only code; no unsafe access). Abort is in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
+      "opm_issue": {
+        "number": 15033,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/issues/15033"
+      },
       "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -22473,7 +22481,7 @@
         "RiuRelativePermeabilityPlotPanel::contextMenuEvent"
       ],
       "signature_id": "cd35d3fa6bc1",
-      "status": "new",
+      "status": "linked",
       "top_frame": "RiuRelativePermeabilityPlotPanel::contextMenuEvent",
       "weeks": {
         "2026-11-20": {
@@ -25923,24 +25931,20 @@
       }
     },
     "f4394a37498f": {
-      "fix_commit": "6b4620715cc219be5f37d2d1c392804eb8db2a85",
-      "fix_shipped": {
-        "2026.09.1": false,
-        "2026.11.1": true
-      },
-      "fixed_in": "2026.09.1-dev.01",
+      "fix_commit": "23ab3f03968c3c57a60a66b746f90b9ce6823dcf",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-11-30",
-      "notes": "",
+      "notes": "2026.11.1 report still hits pure-virtual autoName() via ~Rim3dView -> removeWindowFromDock -> view selection. Fixed by #15233 (bda369b851, merged 2026-11-23, after v2026.11.1) by blocking view selection during dock removal; not yet shipped.",
       "opm_issue": {
         "number": 14699,
         "state": "CLOSED",
         "url": "https://github.com/OPM/ResInsight/issues/14699"
       },
       "pr": {
-        "branch": "fix-14699-name-config-null-holder",
-        "number": 14700,
+        "branch": "crash-triage-2026-11-21",
+        "number": 15233,
         "state": "MERGED",
-        "url": "https://github.com/OPM/ResInsight/pull/14700"
+        "url": "https://github.com/OPM/ResInsight/pull/15233"
       },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
