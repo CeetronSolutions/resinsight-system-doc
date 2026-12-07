@@ -42,3 +42,4 @@ Every raw weekly crash-report CSV received from the telemetry pipeline. Each row
 | 2026-11-13 | [2026-11-13-query_data.csv](./csv/2026-11-13-query_data.csv) |       1421 |            73 | [2026-11-13](./reports/2026-11-13.md) |
 | 2026-11-20 | [2026-11-20-query_data.csv](./csv/2026-11-20-query_data.csv) |       1419 |            64 | [2026-11-20](./reports/2026-11-20.md) |
 | 2026-11-27 | [2026-11-27-query_data.csv](./csv/2026-11-27-query_data.csv) |       1216 |            57 | [2026-11-27](./reports/2026-11-27.md) |
+| 2026-12-04 | [2026-12-04-query_data.csv](./csv/2026-12-04-query_data.csv) |       1081 |            48 | [2026-12-04](./reports/2026-12-04.md) |
