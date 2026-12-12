@@ -10,6 +10,7 @@ Per-week deduplicated stacktrace analyses, newest first. Each report lists uniqu
 
 | Week       | Report                                | Total rows | Unique stacks |
 |------------|---------------------------------------|-----------:|--------------:|
+| 2026-12-11 | [2026-12-11](./reports/2026-12-11.md) |        820 |            33 |
 | 2026-12-04 | [2026-12-04](./reports/2026-12-04.md) |       1081 |            48 |
 | 2026-11-27 | [2026-11-27](./reports/2026-11-27.md) |       1216 |            57 |
 | 2026-11-20 | [2026-11-20](./reports/2026-11-20.md) |       1419 |            64 |

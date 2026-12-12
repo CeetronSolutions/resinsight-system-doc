@@ -2418,7 +2418,7 @@
         "2026.11.1": true
       },
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Same root cause and fix as f4394a37498f (RimNameConfig::autoName null holder deref).",
       "opm_issue": {
         "number": 14699,
@@ -2599,6 +2599,15 @@
           }
         },
         "2026-12-04": {
+          "count": 2,
+          "first_seen": "2026-11-19T10:47:55.543Z",
+          "last_seen": "2026-11-19T17:37:28.887Z",
+          "versions": {
+            "2026.09.0": 1,
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 2,
           "first_seen": "2026-11-19T10:47:55.543Z",
           "last_seen": "2026-11-19T17:37:28.887Z",
@@ -5833,7 +5842,7 @@
       }
     },
     "2b80f5a0a843": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Crash is inside QMenu::exec nested event loop; the 2026.11.1 report aborts in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Earlier #14174 fix was a different crash at the same menu site. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -5909,6 +5918,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-20T19:48:06.46Z",
+          "last_seen": "2026-11-20T19:48:06.46Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-20T19:48:06.46Z",
           "last_seen": "2026-11-20T19:48:06.46Z",
@@ -6855,7 +6872,7 @@
       }
     },
     "35bfa53f2f8b": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Crash at DrawableGeo::render (cvfDrawableGeo.cpp:141), inside primSet->render/useBundle; frames 2-6 are unsymbolized GL driver calls. Null/empty bundle and primitive-set guards already exist. Likely a GPU driver or GL context fault. Uncertain: single report, no reproducer.",
       "opm_issue": {
         "number": 14009,
@@ -6944,6 +6961,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-18T14:12:15.471Z",
+          "last_seen": "2026-11-18T14:12:15.471Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-18T14:12:15.471Z",
           "last_seen": "2026-11-18T14:12:15.471Z",
@@ -8081,7 +8106,7 @@
     "3decdd2a0916": {
       "fix_commit": "42d066d1cd9a04d9d8f761d7c5e37f5e6242a659",
       "fixed_in": "2026.11.1-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Fixed by #15132 (guarded RiuMainWindow::instance() in Rim3dView). Remaining unchecked calls in view updates guarded in #15185.",
       "opm_issue": null,
       "pr": {
@@ -8147,6 +8172,14 @@
           "last_seen": "2026-11-13T09:09:18.177Z",
           "versions": {
             "2026.09.1": 2
+          }
+        },
+        "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-13T09:09:18.177Z",
+          "last_seen": "2026-11-13T09:09:18.177Z",
+          "versions": {
+            "2026.09.1": 1
           }
         }
       }
@@ -9106,7 +9139,7 @@
       }
     },
     "4647c10c3ee5": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Abort inside Qt QRhi::endFrame (rhiFlush during widget repaint) while the non-native QFileDialog::getExistingDirectory runs from RicImportGridAndSummaryEnsembleDialog::slotBrowseClicked; no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -9155,6 +9188,14 @@
           "last_seen": "2026-11-23T08:30:10.399Z",
           "versions": {
             "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-23T08:30:10.399Z",
+          "last_seen": "2026-12-08T17:28:06.163Z",
+          "versions": {
+            "2026.11.1": 2
           }
         }
       }
@@ -9971,7 +10012,7 @@
       }
     },
     "4b98ba7f3609": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Catch-all, tracked in #15033. 2026.11.* data (383 reports, 371 SIGABRT in QRhi::endFrame via QPlatformBackingStore::rhiFlush/QWidgetRepaintManager::flush; 12 SIGSEGV, fault 0x61, in Qt QWidgetPrivate::shouldPaintOnScreen during paintSiblingsRecursive). No ResInsight frame between the handler and RiaGuiApplication::notify; frames 5-11 below endFrame are unsymbolized GL-driver internals. Env is uniform: RHEL 8.10, Qt 6.6.3, xcb/x11, GNOME, NVIDIA vGPU Q-profiles (A40-16Q, L40-16Q; driver 525.147.05 and 550.127.05), no remote hints or env overrides. Uniform vGPU environment points to driver/Qt-RHI interaction, not a ResInsight defect. Uncertain because it is not reproducible without that GPU stack, so no patch or test can be verified; candidate workaround QT_XCB_GL_INTEGRATION=xcb_egl untested.",
       "opm_issue": {
         "number": 15033,
@@ -9982,8 +10023,7 @@
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
         "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
-        "[31] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
-        "[32] __libc_start_main at :0"
+        "[31] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287"
       ],
       "signature_frames": [],
       "signature_id": "4b98ba7f3609",
@@ -10322,6 +10362,19 @@
             "2026.11.1-dev.01": 4,
             "2026.11.1-dev.02": 5,
             "2026.11.2-dev.01": 31
+          }
+        },
+        "2026-12-11": {
+          "count": 755,
+          "first_seen": "2026-11-11T22:51:33.521Z",
+          "last_seen": "2026-12-11T18:31:47.512Z",
+          "versions": {
+            "2026.02.2": 3,
+            "2026.06.1": 4,
+            "2026.09.0": 6,
+            "2026.09.1": 26,
+            "2026.11.1": 683,
+            "2026.11.2-dev.01": 33
           }
         }
       }
@@ -12254,7 +12307,7 @@
         "2026.09.1": false
       },
       "fixed_in": "2026.09.2-dev.03",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14699,
@@ -12387,6 +12440,16 @@
             "2026.02.2": 2,
             "2026.06.1": 2,
             "2026.09.1": 68
+          }
+        },
+        "2026-12-11": {
+          "count": 11,
+          "first_seen": "2026-11-12T08:24:03.904Z",
+          "last_seen": "2026-11-27T19:38:55.168Z",
+          "versions": {
+            "2026.02.2": 1,
+            "2026.06.1": 2,
+            "2026.09.1": 8
           }
         }
       }
@@ -13050,7 +13113,7 @@
     "68c5ac83176e": {
       "fix_commit": "d949d963af7c3802cccbc7d91e20f6832994cb27",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -13109,6 +13172,14 @@
           }
         },
         "2026-12-04": {
+          "count": 4,
+          "first_seen": "2026-11-12T12:03:06.112Z",
+          "last_seen": "2026-11-12T13:02:28.022Z",
+          "versions": {
+            "2026.11.1": 4
+          }
+        },
+        "2026-12-11": {
           "count": 4,
           "first_seen": "2026-11-12T12:03:06.112Z",
           "last_seen": "2026-11-12T13:02:28.022Z",
@@ -13358,6 +13429,55 @@
         }
       }
     },
+    "6be08276a122": {
+      "last_updated": "2026-12-12",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[3] RimGridCrossPlotDataSet::assignCurveDataGroups(RigEclipseCrossPlotResult const&) at ResInsight/ApplicationLibCode/ProjectDataModel/GridCrossPlots/RimGridCrossPlotDataSet.cpp:622",
+        "[4] RimGridCrossPlotDataSet::onLoadDataAndUpdate(bool) at ResInsight/ApplicationLibCode/ProjectDataModel/GridCrossPlots/RimGridCrossPlotDataSet.cpp:567",
+        "[5] RimGridCrossPlot::onLoadDataAndUpdate() at ResInsight/ApplicationLibCode/ProjectDataModel/GridCrossPlots/RimGridCrossPlot.cpp:471",
+        "[6] RimViewWindow::loadDataAndUpdate() at ResInsight/ApplicationLibCode/ProjectDataModel/RimViewWindow.cpp:107",
+        "[7] RimTypedPlotCollection<RimGridCrossPlot>::loadDataAndUpdateAllPlots() at ResInsight/ApplicationLibCode/ProjectDataModel/RimAbstractPlotCollection.h:87",
+        "[8] RimMainPlotCollection::loadDataAndUpdatePlotCollections(std::vector<RimPlotCollection*, std::allocator<RimPlotCollection*> > const&) at ResInsight/ApplicationLibCode/ProjectDataModel/RimMainPlotCollection.cpp:452",
+        "[9] RimMainPlotCollection::updatePlotsWithFormations() at ResInsight/ApplicationLibCode/ProjectDataModel/RimMainPlotCollection.cpp:348",
+        "[10] RimEclipseCase::updateFormationNamesData() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseCase.cpp:620",
+        "[11] RimFormationNamesCollection::onChildDeleted(caf::PdmChildArrayFieldHandle*, std::vector<caf::PdmObjectHandle*, std::allocator<caf::PdmObjectHandle*> >&) at ResInsight/ApplicationLibCode/ProjectDataModel/Formations/RimFormationNamesCollection.cpp:119",
+        "[12] RicDeleteItemExec::redo() at ResInsight/ApplicationLibCode/Commands/RicDeleteItemExec.cpp:71",
+        "[13] RicDeleteItemFeature::deleteObject(caf::PdmObject*) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:128",
+        "[14] RicDeleteItemFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:68",
+        "[15] caf::CmdFeature::actionTriggered(bool) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFeature.cpp:176",
+        "[16] RiuTreeViewEventFilter::activateFirstEnabledFeature(std::vector<caf::CmdFeature*, std::allocator<caf::CmdFeature*> > const&) at ResInsight/ApplicationLibCode/UserInterface/RiuTreeViewEventFilter.cpp:95",
+        "[17] RiuTreeViewEventFilter::eventFilter(QObject*, QEvent*) at ResInsight/ApplicationLibCode/UserInterface/RiuTreeViewEventFilter.cpp:143",
+        "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[25] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[36] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[37] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RimGridCrossPlotDataSet::assignCurveDataGroups",
+        "RimGridCrossPlotDataSet::onLoadDataAndUpdate",
+        "RimGridCrossPlot::onLoadDataAndUpdate",
+        "RimViewWindow::loadDataAndUpdate",
+        "RimTypedPlotCollection<RimGridCrossPlot>::loadDataAndUpdateAllPlots"
+      ],
+      "signature_id": "6be08276a122",
+      "status": "new",
+      "top_frame": "RimGridCrossPlotDataSet::assignCurveDataGroups",
+      "weeks": {
+        "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-08T11:33:26.4Z",
+          "last_seen": "2026-12-08T11:33:26.4Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        }
+      }
+    },
     "6be96e7bb8e8": {
       "fix_commit": "5fcca6bf0926668d6dc83da8cf64e8c2b1228673",
       "fixed_in": "2026.02.2-dev.01",
@@ -13550,7 +13670,7 @@
         "2026.11.1": true
       },
       "fixed_in": "2026.06.2-dev.02",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14452,
@@ -13592,6 +13712,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-23T09:40:19.595Z",
+          "last_seen": "2026-11-23T09:40:19.595Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-23T09:40:19.595Z",
           "last_seen": "2026-11-23T09:40:19.595Z",
@@ -14685,7 +14813,7 @@
     "76e7e40b4edc": {
       "fix_commit": "96aceb23a7e1bf6acd53183d484ab6ae2f8f9ab8",
       "fixed_in": "2026.06.0-RC_2",
-      "last_updated": "2026-07-25",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14168,
@@ -14777,6 +14905,14 @@
           "versions": {
             "2026.02.2": 1
           }
+        },
+        "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-10T11:27:12.992Z",
+          "last_seen": "2026-12-10T11:27:12.992Z",
+          "versions": {
+            "2026.02.2": 1
+          }
         }
       }
     },
@@ -14853,7 +14989,7 @@
       }
     },
     "793fc37829ff": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": null,
@@ -14883,6 +15019,15 @@
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
+          "count": 2,
+          "first_seen": "2026-11-30T15:04:07.15Z",
+          "last_seen": "2026-12-01T13:05:30.516Z",
+          "versions": {
+            "2026.11.1": 1,
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-11": {
           "count": 2,
           "first_seen": "2026-11-30T15:04:07.15Z",
           "last_seen": "2026-12-01T13:05:30.516Z",
@@ -15040,9 +15185,13 @@
       }
     },
     "7b694d245664": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
-      "opm_issue": null,
+      "opm_issue": {
+        "number": 15315,
+        "state": "CLOSED",
+        "url": "https://github.com/OPM/ResInsight/issues/15315"
+      },
       "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -15077,10 +15226,18 @@
         "RicWellPathExportMswGeometryPath::buildMswWellExportData"
       ],
       "signature_id": "7b694d245664",
-      "status": "new",
+      "status": "resolved",
       "top_frame": "caf::AppEnum<RimFractureTemplate::FracOrientationEnum>::operator RimFractureTemplate::FracOrientationEnum",
       "weeks": {
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-29T19:58:13.477Z",
+          "last_seen": "2026-11-29T19:58:13.477Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-29T19:58:13.477Z",
           "last_seen": "2026-11-29T19:58:13.477Z",
@@ -15764,6 +15921,47 @@
         }
       }
     },
+    "885205f48d40": {
+      "last_updated": "2026-12-12",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[6] RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker() at ResInsight/ApplicationLibCode/UserInterface/RiuQwtCurvePointTracker.cpp:63",
+        "[7] RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker() at ResInsight/ApplicationLibCode/UserInterface/RiuQwtCurvePointTracker.cpp:65",
+        "[13] RiuTofAccumulatedPhaseFractionsPlot::~RiuTofAccumulatedPhaseFractionsPlot() at ResInsight/ApplicationLibCode/UserInterface/RiuTofAccumulatedPhaseFractionsPlot.cpp:117",
+        "[16] RiuWellAllocationPlot::~RiuWellAllocationPlot() at ResInsight/ApplicationLibCode/UserInterface/RiuWellAllocationPlot.cpp:122",
+        "[17] RimWellAllocationPlot::deleteViewWidget() at ResInsight/ApplicationLibCode/ProjectDataModel/Flow/RimWellAllocationPlot.cpp:240",
+        "[18] RimDockWindowController::removeWindowFromDock() at ResInsight/ApplicationLibCode/ProjectDataModel/RimDockWindowController.cpp:87",
+        "[19] RiuMainWindowBase::closeEvent(QCloseEvent*) at ResInsight/ApplicationLibCode/UserInterface/RiuMainWindowBase.cpp:873",
+        "[22] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[28] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[39] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[40] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
+        "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
+        "RiuTofAccumulatedPhaseFractionsPlot::~RiuTofAccumulatedPhaseFractionsPlot",
+        "RiuWellAllocationPlot::~RiuWellAllocationPlot",
+        "RimWellAllocationPlot::deleteViewWidget"
+      ],
+      "signature_id": "885205f48d40",
+      "status": "new",
+      "top_frame": "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
+      "weeks": {
+        "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-07T13:29:53.539Z",
+          "last_seen": "2026-12-07T13:29:53.539Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        }
+      }
+    },
     "89ab5c3ba8b5": {
       "fix_commit": "63eaa1266d17bb4ff01c42869db8a3fc577a8993",
       "fixed_in": "2026.09.2-dev.01",
@@ -16085,7 +16283,7 @@
       }
     },
     "8e3c4902e9fc": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Abort inside Qt QRhi::endFrame (rhiFlush during widget repaint) while the non-native file dialog runs; no ResInsight frame at fault. Likely graphics driver / remote display. Uncertain because the fault is in Qt/driver code. Same QRhi::endFrame abort as #15033.",
       "opm_issue": {
         "number": 15033,
@@ -16155,6 +16353,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-12-03T09:08:08.837Z",
+          "last_seen": "2026-12-03T09:08:08.837Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-12-03T09:08:08.837Z",
           "last_seen": "2026-12-03T09:08:08.837Z",
@@ -16741,7 +16947,7 @@
     "94b235a335b1": {
       "fix_commit": "d949d963af7c3802cccbc7d91e20f6832994cb27",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -16824,6 +17030,14 @@
           "last_seen": "2026-11-20T10:17:26.516Z",
           "versions": {
             "2026.09.1": 2,
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-20T10:17:26.516Z",
+          "last_seen": "2026-11-20T10:17:26.516Z",
+          "versions": {
             "2026.11.1": 1
           }
         }
@@ -16949,7 +17163,7 @@
         "2026.09.0": true
       },
       "fixed_in": "2026.09.2-dev.02",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14901,
@@ -17202,13 +17416,25 @@
           "versions": {
             "2026.09.1": 3
           }
+        },
+        "2026-12-11": {
+          "count": 3,
+          "first_seen": "2026-11-13T12:59:03.143Z",
+          "last_seen": "2026-11-17T18:09:33.952Z",
+          "versions": {
+            "2026.09.1": 3
+          }
         }
       }
     },
     "97899d10a574": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
-      "opm_issue": null,
+      "opm_issue": {
+        "number": 15317,
+        "state": "CLOSED",
+        "url": "https://github.com/OPM/ResInsight/issues/15317"
+      },
       "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:331",
@@ -17230,10 +17456,19 @@
         "RimFileSummaryCase::findRelatedFilesAndCreateReader"
       ],
       "signature_id": "97899d10a574",
-      "status": "new",
+      "status": "resolved",
       "top_frame": "RifOpmCommonEclipseSummary::writeEsmryFile",
       "weeks": {
         "2026-12-04": {
+          "count": 4,
+          "first_seen": "2026-11-29T18:15:51.776Z",
+          "last_seen": "2026-11-30T08:56:57.165Z",
+          "versions": {
+            "2026.11.1": 3,
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-11": {
           "count": 4,
           "first_seen": "2026-11-29T18:15:51.776Z",
           "last_seen": "2026-11-30T08:56:57.165Z",
@@ -17937,7 +18172,7 @@
       }
     },
     "9ead218e17a7": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Crash at RivGridPartMgr::updateCellEdgeResultColor (m_surfaceFaces->setEffect, cvf::ref<Effect>::swap on Part::m_effects[0]) during animation timer frame change in 2026.11.1; 2 reports. m_surfaceFaces is null-checked and the effect from createCellEdgeEffect is a ref-counted value, so no unguarded null/out-of-range access is visible; fault implies a dangling Part or heap corruption. Uncertain because there is no reproducer and the cause cannot be established from the stack.",
       "opm_issue": null,
       "pr": null,
@@ -17977,6 +18212,14 @@
           }
         },
         "2026-12-04": {
+          "count": 2,
+          "first_seen": "2026-11-23T08:42:49.42Z",
+          "last_seen": "2026-11-23T09:19:41.113Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        },
+        "2026-12-11": {
           "count": 2,
           "first_seen": "2026-11-23T08:42:49.42Z",
           "last_seen": "2026-11-23T09:19:41.113Z",
@@ -19129,7 +19372,7 @@
     "af23fb5d0598": {
       "fix_commit": "63eaa1266d17bb4ff01c42869db8a3fc577a8993",
       "fixed_in": "2026.09.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14848,
@@ -19223,6 +19466,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-12-03T14:25:23.805Z",
+          "last_seen": "2026-12-03T14:25:23.805Z",
+          "versions": {
+            "2026.09.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-12-03T14:25:23.805Z",
           "last_seen": "2026-12-03T14:25:23.805Z",
@@ -20407,9 +20658,13 @@
       }
     },
     "bb10a352aaaf": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
-      "opm_issue": null,
+      "opm_issue": {
+        "number": 15317,
+        "state": "CLOSED",
+        "url": "https://github.com/OPM/ResInsight/issues/15317"
+      },
       "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -20430,10 +20685,18 @@
         "RimFileSummaryCase::createSummaryReaderInterfaceThreadSafe"
       ],
       "signature_id": "bb10a352aaaf",
-      "status": "new",
+      "status": "resolved",
       "top_frame": "RifOpmCommonEclipseSummary::writeEsmryFile",
       "weeks": {
         "2026-12-04": {
+          "count": 5,
+          "first_seen": "2026-11-30T08:55:52.098Z",
+          "last_seen": "2026-12-01T08:26:30.663Z",
+          "versions": {
+            "2026.11.1": 5
+          }
+        },
+        "2026-12-11": {
           "count": 5,
           "first_seen": "2026-11-30T08:55:52.098Z",
           "last_seen": "2026-12-01T08:26:30.663Z",
@@ -20712,7 +20975,7 @@
       }
     },
     "beda1c70d6a4": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": null,
@@ -20742,6 +21005,14 @@
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-12-03T14:18:28.784Z",
+          "last_seen": "2026-12-03T14:18:28.784Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-12-03T14:18:28.784Z",
           "last_seen": "2026-12-03T14:18:28.784Z",
@@ -22456,7 +22727,7 @@
       }
     },
     "c84d187cbb83": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": null,
@@ -22481,6 +22752,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-26T13:56:26.756Z",
+          "last_seen": "2026-11-26T13:56:26.756Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-26T13:56:26.756Z",
           "last_seen": "2026-11-26T13:56:26.756Z",
@@ -22911,7 +23190,7 @@
       }
     },
     "cd35d3fa6bc1": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Crash is inside QMenu::exec nested event loop in RiuRelativePermeabilityPlotPanel::contextMenuEvent (menu.exec is the only code; no unsafe access). Abort is in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -22953,6 +23232,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-19T10:40:22.063Z",
+          "last_seen": "2026-11-19T10:40:22.063Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-19T10:40:22.063Z",
           "last_seen": "2026-11-19T10:40:22.063Z",
@@ -23416,7 +23703,7 @@
     "d4f4cc3cc44c": {
       "fix_commit": "f0dc8c47f0816e4468cf4e48b3971db60be3831d",
       "fixed_in": "2026.09.2-dev.02",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": {
         "number": 14899,
@@ -23567,6 +23854,14 @@
           "last_seen": "2026-11-16T11:24:43.564Z",
           "versions": {
             "2026.09.1": 15
+          }
+        },
+        "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-13T10:50:50.677Z",
+          "last_seen": "2026-11-16T11:24:43.564Z",
+          "versions": {
+            "2026.09.1": 2
           }
         }
       }
@@ -23946,7 +24241,7 @@
       }
     },
     "da3d98fb7192": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": null,
@@ -23987,6 +24282,14 @@
       "top_frame": "RigEclipseResultAddress::RigEclipseResultAddress",
       "weeks": {
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-12-01T14:47:50.823Z",
+          "last_seen": "2026-12-01T14:47:50.823Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-12-01T14:47:50.823Z",
           "last_seen": "2026-12-01T14:47:50.823Z",
@@ -24644,7 +24947,7 @@
       }
     },
     "e01a932c7977": {
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": null,
@@ -24678,6 +24981,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-21T22:05:58.469Z",
+          "last_seen": "2026-11-21T22:05:58.469Z",
+          "versions": {
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-21T22:05:58.469Z",
           "last_seen": "2026-11-21T22:05:58.469Z",
@@ -25327,7 +25638,7 @@
     "e91fcf778c07": {
       "fix_commit": "23ab3f03968c3c57a60a66b746f90b9ce6823dcf",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "no_autolink": true,
       "notes": "Auto-link to #14140 removed: the symbol is only a caller frame in that issue's different crash (RifEclipseOutputFileTools::keywordData).",
       "opm_issue": null,
@@ -25370,6 +25681,14 @@
           }
         },
         "2026-12-04": {
+          "count": 2,
+          "first_seen": "2026-11-15T16:05:57.62Z",
+          "last_seen": "2026-11-15T16:58:49.302Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        },
+        "2026-12-11": {
           "count": 2,
           "first_seen": "2026-11-15T16:05:57.62Z",
           "last_seen": "2026-11-15T16:58:49.302Z",
@@ -25804,7 +26123,7 @@
     "f08006da24e4": {
       "fix_commit": "d949d963af7c3802cccbc7d91e20f6832994cb27",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -25867,6 +26186,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-12T11:46:27.01Z",
+          "last_seen": "2026-11-12T11:46:27.01Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-12T11:46:27.01Z",
           "last_seen": "2026-11-12T11:46:27.01Z",
@@ -26022,7 +26349,7 @@
     "f2dd18176dfa": {
       "fix_commit": "0d862856ffc3aaebca7e52bedf0c65bcd8acedf9",
       "fixed_in": "2026.11.0-RC_1",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -26107,6 +26434,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-13T19:53:09.979Z",
+          "last_seen": "2026-11-13T19:53:09.979Z",
+          "versions": {
+            "2026.09.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-13T19:53:09.979Z",
           "last_seen": "2026-11-13T19:53:09.979Z",
@@ -26366,7 +26701,7 @@
     "f3d2f3e86a63": {
       "fix_commit": "36357bc26db71dd933881774073c3af0adb49873",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "Crash in well_state_alloc_from_file2 (inlined into readWellCells): IWEL is indexed but its data cannot be read, so the keyword lookup returns NULL. Fixed by guarding the NULL keywords in well_state.cpp.",
       "opm_issue": {
         "number": 14144,
@@ -26518,13 +26853,21 @@
           "versions": {
             "2026.11.1": 2
           }
+        },
+        "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-30T14:34:35.663Z",
+          "last_seen": "2026-12-02T12:48:47.445Z",
+          "versions": {
+            "2026.11.1": 2
+          }
         }
       }
     },
     "f4394a37498f": {
       "fix_commit": "23ab3f03968c3c57a60a66b746f90b9ce6823dcf",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "2026.11.1 report still hits pure-virtual autoName() via ~Rim3dView -> removeWindowFromDock -> view selection. Fixed by #15233 (bda369b851, merged 2026-11-23, after v2026.11.1) by blocking view selection during dock removal; not yet shipped.",
       "opm_issue": {
         "number": 14699,
@@ -26686,6 +27029,15 @@
           }
         },
         "2026-12-04": {
+          "count": 5,
+          "first_seen": "2026-11-19T17:37:29.029Z",
+          "last_seen": "2026-12-04T09:04:10.593Z",
+          "versions": {
+            "2026.09.0": 2,
+            "2026.11.1": 3
+          }
+        },
+        "2026-12-11": {
           "count": 5,
           "first_seen": "2026-11-19T17:37:29.029Z",
           "last_seen": "2026-12-04T09:04:10.593Z",
@@ -26927,7 +27279,7 @@
     "f5744058c34d": {
       "fix_commit": "23ab3f03968c3c57a60a66b746f90b9ce6823dcf",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-12",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -26980,6 +27332,14 @@
           }
         },
         "2026-12-04": {
+          "count": 1,
+          "first_seen": "2026-11-17T08:19:51.027Z",
+          "last_seen": "2026-11-17T08:19:51.027Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-11": {
           "count": 1,
           "first_seen": "2026-11-17T08:19:51.027Z",
           "last_seen": "2026-11-17T08:19:51.027Z",
@@ -27697,6 +28057,12 @@
       "skipped_old_version": 112,
       "total_rows": 1081,
       "unique_stacks": 48
+    },
+    "2026-12-11": {
+      "csv": "2026-12-11-query_data.csv",
+      "skipped_old_version": 106,
+      "total_rows": 820,
+      "unique_stacks": 33
     }
   }
 }
