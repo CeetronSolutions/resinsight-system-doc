@@ -13430,10 +13430,15 @@
       }
     },
     "6be08276a122": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-14",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "bugfix-crash-triage-formation-names-and-curve-tracker",
+        "number": 15354,
+        "state": "MERGED",
+        "url": "https://github.com/OPM/ResInsight/pull/15354"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -13465,7 +13470,7 @@
         "RimTypedPlotCollection<RimGridCrossPlot>::loadDataAndUpdateAllPlots"
       ],
       "signature_id": "6be08276a122",
-      "status": "investigating",
+      "status": "resolved",
       "top_frame": "RimGridCrossPlotDataSet::assignCurveDataGroups",
       "weeks": {
         "2026-12-11": {
@@ -15922,10 +15927,15 @@
       }
     },
     "885205f48d40": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-14",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "bugfix-crash-triage-formation-names-and-curve-tracker",
+        "number": 15354,
+        "state": "MERGED",
+        "url": "https://github.com/OPM/ResInsight/pull/15354"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -15949,7 +15959,7 @@
         "RimWellAllocationPlot::deleteViewWidget"
       ],
       "signature_id": "885205f48d40",
-      "status": "investigating",
+      "status": "resolved",
       "top_frame": "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
       "weeks": {
         "2026-12-11": {
