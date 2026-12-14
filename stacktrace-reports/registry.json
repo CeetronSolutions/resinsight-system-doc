@@ -13465,7 +13465,7 @@
         "RimTypedPlotCollection<RimGridCrossPlot>::loadDataAndUpdateAllPlots"
       ],
       "signature_id": "6be08276a122",
-      "status": "new",
+      "status": "investigating",
       "top_frame": "RimGridCrossPlotDataSet::assignCurveDataGroups",
       "weeks": {
         "2026-12-11": {
@@ -13671,7 +13671,7 @@
       },
       "fixed_in": "2026.06.2-dev.02",
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash at RicWellPathExportCompletionDataFeature.cpp:163 in release 2026.11.1, which is propertyDialog.exec() (modal export dialog event loop), not the RimFracture::startMD null-template deref fixed by dd16739a37 (#14452, included in v2026.11.1). Findings: stack frames inside the dialog are unsymbolized so the real fault is unknown; likely a different bug than #14452. Uncertain because no ResInsight-side fault can be identified; 1 occurrence.",
       "opm_issue": {
         "number": 14452,
         "state": "CLOSED",
@@ -13700,7 +13700,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "6eb7c64d280f",
-      "status": "resolved",
+      "status": "no-fix-found",
       "top_frame": "RicWellPathExportCompletionDataFeature::prepareExportSettingsAndExportCompletions",
       "weeks": {
         "2026-11-27": {
@@ -14990,7 +14990,7 @@
     },
     "793fc37829ff": {
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash at RiuFileDialogTools::getOpenFileNames (RicImportGridModelFeature). Findings: call is a plain QFileDialog::getOpenFileNames with DontUseNativeDialog; ResInsight code has no unsafe operation, fault is in Qt file dialog frames (unsymbolized) below it. Uncertain because no ResInsight-side fault is identifiable; 2 occurrences only.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -15015,7 +15015,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "793fc37829ff",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
@@ -15949,7 +15949,7 @@
         "RimWellAllocationPlot::deleteViewWidget"
       ],
       "signature_id": "885205f48d40",
-      "status": "new",
+      "status": "investigating",
       "top_frame": "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
       "weeks": {
         "2026-12-11": {
@@ -20976,7 +20976,7 @@
     },
     "beda1c70d6a4": {
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash at RiuFileDialogTools::getOpenFileNames (RicImportWellPaths). Findings: same as 793fc37829ff - plain QFileDialog call, fault inside Qt dialog frames. Uncertain because no ResInsight-side fault is identifiable; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -21001,7 +21001,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "beda1c70d6a4",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
@@ -22728,7 +22728,7 @@
     },
     "c84d187cbb83": {
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash in cvf::Vector3<double>(Vector3<float>) copy at cvfVector3.inl:104. Findings: stack has no caller frames below the signal handler so the calling code cannot be located. Uncertain because the origin is unknown; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -22740,7 +22740,7 @@
         "cvf::Vector3<double>::Vector3<cvf::Vector3<float> >"
       ],
       "signature_id": "c84d187cbb83",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "cvf::Vector3<double>::Vector3<cvf::Vector3<float> >",
       "weeks": {
         "2026-11-27": {
@@ -24242,7 +24242,7 @@
     },
     "da3d98fb7192": {
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash copying RigEclipseResultAddress in RigCaseCellResultsData::existingResults() inlined into RimReservoirCellResultsStorage::setupBeforeSave (save project). Findings: code itself is safe; likely a dangling RimReservoirCellResultsStorage::m_cellResults raw pointer (never cleared when results data is destroyed) or corrupted m_resultInfos, but no path to it was confirmed. Uncertain because no repro and no confirmed lifetime bug; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -24278,7 +24278,7 @@
         "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively"
       ],
       "signature_id": "da3d98fb7192",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "RigEclipseResultAddress::RigEclipseResultAddress",
       "weeks": {
         "2026-12-04": {
@@ -24948,7 +24948,7 @@
     },
     "e01a932c7977": {
       "last_updated": "2026-12-12",
-      "notes": "",
+      "notes": "Crash at RiuFileDialogTools::getOpenFileName (RicOpenProjectFeature). Findings: plain QFileDialog::getOpenFileName with DontUseNativeDialog; fault inside Qt dialog frames. Uncertain because no ResInsight-side fault is identifiable; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -24969,7 +24969,7 @@
         "caf::CmdFeature::actionTriggered"
       ],
       "signature_id": "e01a932c7977",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "RiuFileDialogTools::getOpenFileName",
       "weeks": {
         "2026-11-27": {
