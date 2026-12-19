@@ -2418,7 +2418,7 @@
         "2026.11.1": true
       },
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Same root cause and fix as f4394a37498f (RimNameConfig::autoName null holder deref).",
       "opm_issue": {
         "number": 14699,
@@ -2608,6 +2608,15 @@
           }
         },
         "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-19T10:47:55.543Z",
+          "last_seen": "2026-11-19T17:37:28.887Z",
+          "versions": {
+            "2026.09.0": 1,
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 2,
           "first_seen": "2026-11-19T10:47:55.543Z",
           "last_seen": "2026-11-19T17:37:28.887Z",
@@ -2966,8 +2975,11 @@
     },
     "167ae9f4735f": {
       "fix_commit": "fcaf62dae5b4b01798f56d1cde910ddd23a1e3f8",
+      "fix_shipped": {
+        "2026.11.1": true
+      },
       "fixed_in": "2026.09.2-dev.02",
-      "last_updated": "2026-11-02",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 14287,
@@ -2981,21 +2993,21 @@
         "url": "https://github.com/OPM/ResInsight/pull/14919"
       },
       "representative_stack": [
-        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:178",
-        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:310",
-        "[4] RigFlowDiagResults::calculateDerivedResult(RigFlowDiagResultAddress const&, unsigned long) at ResInsight/ApplicationLibCode/ReservoirDataModel/RigFlowDiagResults.cpp:211",
-        "[5] RigFlowDiagResults::findOrCalculateResult(RigFlowDiagResultAddress const&, unsigned long) at ResInsight/ApplicationLibCode/ReservoirDataModel/RigFlowDiagResults.cpp:95",
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[4] RigFlowDiagResults::calculateDerivedResult(RigFlowDiagResultAddress const&, unsigned long) at ResInsight/ApplicationLibCode/ReservoirDataModel/RigFlowDiagResults.cpp:209",
+        "[5] RigFlowDiagResults::findOrCalculateResult(RigFlowDiagResultAddress const&, unsigned long) at ResInsight/ApplicationLibCode/ReservoirDataModel/RigFlowDiagResults.cpp:96",
         "[6] RigFlowDiagStatCalc::minMaxCellScalarValues(unsigned long, double&, double&) at ResInsight/ApplicationLibCode/ReservoirDataModel/RigFlowDiagStatCalc.cpp:49",
         "[7] RigStatisticsDataCache::minMaxCellScalarValues(unsigned long, double&, double&) at ResInsight/ApplicationLibCode/ResultStatisticsCache/RigStatisticsDataCache.cpp:121",
         "[8] RimEclipseResultDefinitionTools::updateLegendForFlowDiagnostics(RimEclipseResultDefinition const*, RimRegularLegendConfig*, int) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultDefinitionTools.cpp:422",
         "[9] RimEclipseResultDefinition::updateRangesForExplicitLegends(RimRegularLegendConfig*, RimTernaryLegendConfig*, int, RimEclipseView*) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultDefinition.cpp:1705",
-        "[10] RimEclipseView::updateLegendRangesTextAndVisibility(RimRegularLegendConfig*, RimTernaryLegendConfig*, QString, RimEclipseResultDefinition*, int) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:1699",
-        "[11] RimEclipseView::onUpdateLegends() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:1568",
-        "[12] RimEclipseView::onCreateDisplayModel() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:854",
-        "[13] Rim3dView::createDisplayModelAndRedraw() at ResInsight/ApplicationLibCode/ProjectDataModel/Rim3dView.cpp:768",
+        "[10] RimEclipseView::updateLegendRangesTextAndVisibility(RimRegularLegendConfig*, RimTernaryLegendConfig*, QString, RimEclipseResultDefinition*, int) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:1764",
+        "[11] RimEclipseView::onUpdateLegends() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:1628",
+        "[12] RimEclipseView::onCreateDisplayModel() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:881",
+        "[13] Rim3dView::createDisplayModelAndRedraw() at ResInsight/ApplicationLibCode/ProjectDataModel/Rim3dView.cpp:763",
         "[14] RiaViewRedrawScheduler::updateAndRedrawScheduledViews() at ResInsight/ApplicationLibCode/Application/RiaViewRedrawScheduler.cpp:93",
-        "[19] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[29] main at ResInsight/ApplicationExeCode/RiaMain.cpp:267",
+        "[19] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[29] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
         "[30] __libc_start_main at :0"
       ],
       "signature_frames": [
@@ -3104,6 +3116,14 @@
           "last_seen": "2026-10-02T09:36:56.598Z",
           "versions": {
             "2026.09.0": 1
+          }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-12T13:29:30.782Z",
+          "last_seen": "2026-12-12T13:29:30.782Z",
+          "versions": {
+            "2026.11.1": 1
           }
         }
       }
@@ -3667,10 +3687,11 @@
       "fix_commit": "92e269ef4d3964790917bd37a58b462391c298d9",
       "fix_shipped": {
         "2026.06.1": true,
-        "2026.09.0": true
+        "2026.09.0": true,
+        "2026.11.1": true
       },
       "fixed_in": "2026.09.2-dev.02",
-      "last_updated": "2026-11-07",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 14901,
@@ -3684,23 +3705,23 @@
         "url": "https://github.com/OPM/ResInsight/pull/14902"
       },
       "representative_stack": [
-        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:178",
-        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:310",
-        "[3] ecl_grid_alloc_EGRID_all_grids at ResInsight/ThirdParty/Ert/lib/ecl/ecl_grid.cpp:3200",
-        "[4] RifReaderEclipseOutput::loadAllGrids() const at ResInsight/ApplicationLibCode/FileInterface/RifReaderEclipseOutput.cpp:1179",
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[3] ecl_cell_install_lgr at ResInsight/ThirdParty/Ert/lib/ecl/ecl_grid.cpp:1144",
+        "[4] RifReaderEclipseOutput::loadAllGrids() const at ResInsight/ApplicationLibCode/FileInterface/RifReaderEclipseOutput.cpp:1183",
         "[5] RifReaderEclipseOutput::open(QString const&, RigEclipseCaseData*) at ResInsight/ApplicationLibCode/FileInterface/RifReaderEclipseOutput.cpp:393",
-        "[6] RimEclipseResultCase::importGridAndResultMetaData(bool) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultCase.cpp:258",
-        "[7] RiaImportEclipseCaseTools::openEclipseCaseShowTimeStepFilterImpl(QString const&, bool, bool, RifReaderSettings&) at ResInsight/ApplicationLibCode/Application/Tools/RiaImportEclipseCaseTools.cpp:372",
-        "[8] RiaImportEclipseCaseTools::openEclipseCasesFromFile(QList<QString> const&, bool, std::map<QString, int, std::less<QString>, std::allocator<std::pair<QString const, int> > >*, bool, RifReaderSettings&) at ResInsight/ApplicationLibCode/Application/Tools/RiaImportEclipseCaseTools.cpp:107",
+        "[6] RimEclipseResultCase::importGridAndResultMetaData(bool) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultCase.cpp:274",
+        "[7] RiaImportEclipseCaseTools::openEclipseCaseShowTimeStepFilterImpl(QString const&, bool, bool, RifReaderSettings&) at ResInsight/ApplicationLibCode/Application/Tools/RiaImportEclipseCaseTools.cpp:371",
+        "[8] RiaImportEclipseCaseTools::openEclipseCasesFromFile(QList<QString> const&, bool, std::map<QString, int, std::less<QString>, std::allocator<std::pair<QString const, int> > >*, bool, RifReaderSettings&) at ResInsight/ApplicationLibCode/Application/Tools/RiaImportEclipseCaseTools.cpp:106",
         "[9] RicImportGeneralDataFeature::openEclipseCaseFromFileNames(QList<QString> const&, bool, std::vector<int, std::allocator<int> >&, RifReaderSettings&) at ResInsight/ApplicationLibCode/Commands/RicImportGeneralDataFeature.cpp:377",
         "[10] RicImportGeneralDataFeature::openEclipseFilesFromFileNames(QList<QString> const&, bool, bool, RifReaderSettings&) at ResInsight/ApplicationLibCode/Commands/RicImportGeneralDataFeature.cpp:107",
         "[11] RicImportGeneralDataFeature::openEclipseFilesFromFileNames(QList<QString> const&, bool, bool) at ResInsight/ApplicationLibCode/Commands/RicImportGeneralDataFeature.cpp:58",
         "[12] RicImportGridModelFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/EclipseCommands/RicImportGridModelFeature.cpp:81",
         "[13] caf::CmdFeature::actionTriggered(bool) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFeature.cpp:176",
-        "[22] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[28] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[39] main at ResInsight/ApplicationExeCode/RiaMain.cpp:267",
-        "[40] __libc_start_main at :0"
+        "[23] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[29] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[40] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[41] __libc_start_main at :0"
       ],
       "signature_frames": [
         "RifReaderEclipseOutput::loadAllGrids",
@@ -3896,6 +3917,14 @@
           "last_seen": "2026-10-14T12:59:08.54Z",
           "versions": {
             "2026.09.0": 1
+          }
+        },
+        "2026-12-18": {
+          "count": 6,
+          "first_seen": "2026-12-14T14:44:45.124Z",
+          "last_seen": "2026-12-14T14:50:04.924Z",
+          "versions": {
+            "2026.11.1": 6
           }
         }
       }
@@ -5121,6 +5150,56 @@
         }
       }
     },
+    "25f92bcf76b6": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[3] RigEclipseResultInfo::needsToBeStored() const at ResInsight/ApplicationLibCode/ReservoirDataModel/RigEclipseResultInfo.cpp:104",
+        "[4] RimReservoirCellResultsStorage::setupBeforeSave() at ResInsight/ApplicationLibCode/ProjectDataModel/RimReservoirCellResultsStorage.cpp:127",
+        "[5] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:552",
+        "[6] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[7] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[8] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[9] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[10] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[11] caf::PdmXmlObjectHandle::setupBeforeSaveRecursively(caf::PdmObjectHandle*) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmXml/cafPdmXmlObjectHandle.cpp:546",
+        "[12] caf::PdmDocument::documentAsString() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmDocument.cpp:140",
+        "[13] RimProject::writeProjectFile() at ResInsight/ApplicationLibCode/ProjectDataModel/RimProject.cpp:474",
+        "[14] RiaApplication::saveProjectAs(QString const&, QString*) at ResInsight/ApplicationLibCode/Application/RiaApplication.cpp:1058",
+        "[15] RiaApplication::saveProject(QString*) at ResInsight/ApplicationLibCode/Application/RiaApplication.cpp:1037",
+        "[16] RicSaveProjectFeature::execute() at ResInsight/ApplicationLibCode/Commands/ApplicationCommands/RicSaveProjectFeature.cpp:53",
+        "[17] RicSaveProjectFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/ApplicationCommands/RicSaveProjectFeature.cpp:82",
+        "[18] caf::CmdFeature::actionTriggered(bool) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFeature.cpp:176",
+        "[28] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[34] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[45] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[46] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RigEclipseResultInfo::needsToBeStored",
+        "RimReservoirCellResultsStorage::setupBeforeSave",
+        "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively",
+        "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively",
+        "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively"
+      ],
+      "signature_id": "25f92bcf76b6",
+      "status": "new",
+      "top_frame": "RigEclipseResultInfo::needsToBeStored",
+      "weeks": {
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-14T21:17:55.143Z",
+          "last_seen": "2026-12-14T21:17:55.143Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        }
+      }
+    },
     "287c62e9cb25": {
       "fix_commit": "3023e6e335f42e274d238e7928f6c0d13e87ee26",
       "fixed_in": "2026.06.2-dev.02",
@@ -5842,7 +5921,7 @@
       }
     },
     "2b80f5a0a843": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash is inside QMenu::exec nested event loop; the 2026.11.1 report aborts in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Earlier #14174 fix was a different crash at the same menu site. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -5932,6 +6011,14 @@
           "versions": {
             "2026.11.1": 1
           }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-11-20T19:48:06.46Z",
+          "last_seen": "2026-11-20T19:48:06.46Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -5979,6 +6066,47 @@
           "count": 5,
           "first_seen": "2026-04-20T11:30:38.231Z",
           "last_seen": "2026-04-20T11:30:38.961Z"
+        }
+      }
+    },
+    "2fafbfa390e6": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[3] RimWellConnectivityTable::syncSelectedInjectorsFromProducerSelection() at ResInsight/ApplicationLibCode/ProjectDataModel/Flow/RimWellConnectivityTable.cpp:1079",
+        "[4] caf::PdmUiFieldHandle::notifyFieldChanged(QVariant const&, QVariant const&) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmUiCore/cafPdmUiFieldHandle.cpp:78",
+        "[5] caf::PdmFieldUiCap<caf::PdmField<bool> >::setValueFromUiEditor(QVariant const&, bool) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmUiCore/cafInternalPdmUiFieldCapability.inl:114",
+        "[6] caf::CmdFieldChangeExec::redo() at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFieldChangeExec.cpp:139",
+        "[8] caf::CmdUiCommandSystemImpl::fieldChangedCommand(std::vector<caf::PdmFieldHandle*, std::allocator<caf::PdmFieldHandle*> > const&, QVariant const&) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdUiCommandSystemImpl.cpp:146",
+        "[9] caf::PdmUiCommandSystemProxy::setUiValueToField(caf::PdmUiFieldHandle*, QVariant const&) at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmUiCore/cafPdmUiCommandSystemProxy.cpp:113",
+        "[10] caf::PdmUiToolButtonEditor::slotClicked(bool) at ResInsight/Fwk/AppFwk/cafUserInterface/cafPdmUiToolButtonEditor.cpp:108",
+        "[20] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[26] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[37] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[38] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RimWellConnectivityTable::syncSelectedInjectorsFromProducerSelection",
+        "caf::PdmUiFieldHandle::notifyFieldChanged",
+        "caf::PdmFieldUiCap<caf::PdmField<bool> >::setValueFromUiEditor",
+        "caf::CmdFieldChangeExec::redo",
+        "caf::CmdUiCommandSystemImpl::fieldChangedCommand"
+      ],
+      "signature_id": "2fafbfa390e6",
+      "status": "new",
+      "top_frame": "RimWellConnectivityTable::syncSelectedInjectorsFromProducerSelection",
+      "weeks": {
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-18T07:30:50.04Z",
+          "last_seen": "2026-12-18T07:30:50.04Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -6614,6 +6742,49 @@
           "count": 1,
           "first_seen": "2026-04-13T19:27:54.511Z",
           "last_seen": "2026-04-13T19:27:54.511Z"
+        }
+      }
+    },
+    "33e317ef494e": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[29] caf::ProgressInfoStatic::processEventsIfPossible() at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:802",
+        "[30] caf::ProgressInfo::task(QString const&, int) at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:217",
+        "[31] RimEclipseCase::computeCachedData() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseCase.cpp:804",
+        "[32] RimEclipseResultCase::importGridAndResultMetaData(bool) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultCase.cpp:329",
+        "[33] RimEclipseCase::openReservoirCase() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseCase.cpp:1151",
+        "[34] RimStatisticsContourMap::computeStatisticsForMaps(std::vector<RimStatisticsContourMap*, std::allocator<RimStatisticsContourMap*> > const&) at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:780",
+        "[35] RimStatisticsContourMap::computeStatistics() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:659",
+        "[36] RimStatisticsContourMap::onComputeStatisticsClicked() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:631",
+        "[45] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[51] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[62] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[63] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "caf::ProgressInfoStatic::processEventsIfPossible",
+        "caf::ProgressInfo::task",
+        "RimEclipseCase::computeCachedData",
+        "RimEclipseResultCase::importGridAndResultMetaData",
+        "RimEclipseCase::openReservoirCase"
+      ],
+      "signature_id": "33e317ef494e",
+      "status": "new",
+      "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
+      "weeks": {
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-18T14:11:46.249Z",
+          "last_seen": "2026-12-18T14:11:46.249Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -9138,8 +9309,45 @@
         }
       }
     },
+    "4627d42ac939": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:331",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:472",
+        "[4] RiaCellResultsStateHandler::init(rips::PropertyRequest const*) at ResInsight/GrpcInterface/RiaGrpcPropertiesService.cpp:119",
+        "[5] RiaGrpcServerToClientStreamCallback<RiaGrpcPropertiesService, rips::PropertyRequest, rips::PropertyChunk, RiaActiveCellResultsStateHandler>::onInitRequestCompleted() at ResInsight/GrpcInterface/RiaGrpcCallbacks.inl:205",
+        "[6] RiaGrpcServerImpl::processAllQueuedRequests() at ResInsight/GrpcInterface/RiaGrpcServer.cpp:219",
+        "[7] RiaGrpcApplicationInterface::processRequests() at ResInsight/GrpcInterface/RiaGrpcApplicationInterface.cpp:124",
+        "[8] RiaGrpcConsoleApplication::doIdleProcessing() at ResInsight/ApplicationExeCode/RiaGrpcConsoleApplication.cpp:40",
+        "[21] main at ResInsight/ApplicationExeCode/RiaMain.cpp:303",
+        "[22] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RiaCellResultsStateHandler::init",
+        "RiaGrpcServerToClientStreamCallback<RiaGrpcPropertiesService, rips::PropertyRequest, rips::PropertyChunk, RiaActiveCellResultsStateHandler>::onInitRequestCompleted",
+        "RiaGrpcServerImpl::processAllQueuedRequests",
+        "RiaGrpcApplicationInterface::processRequests",
+        "RiaGrpcConsoleApplication::doIdleProcessing"
+      ],
+      "signature_id": "4627d42ac939",
+      "status": "new",
+      "top_frame": "RiaCellResultsStateHandler::init",
+      "weeks": {
+        "2026-12-18": {
+          "count": 3,
+          "first_seen": "2026-12-14T07:06:38.587Z",
+          "last_seen": "2026-12-14T07:07:28.241Z",
+          "versions": {
+            "2026.11.2-dev.01": 3
+          }
+        }
+      }
+    },
     "4647c10c3ee5": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Abort inside Qt QRhi::endFrame (rhiFlush during widget repaint) while the non-native QFileDialog::getExistingDirectory runs from RicImportGridAndSummaryEnsembleDialog::slotBrowseClicked; no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -9191,6 +9399,14 @@
           }
         },
         "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-23T08:30:10.399Z",
+          "last_seen": "2026-12-08T17:28:06.163Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        },
+        "2026-12-18": {
           "count": 2,
           "first_seen": "2026-11-23T08:30:10.399Z",
           "last_seen": "2026-12-08T17:28:06.163Z",
@@ -10012,7 +10228,7 @@
       }
     },
     "4b98ba7f3609": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Catch-all, tracked in #15033. 2026.11.* data (383 reports, 371 SIGABRT in QRhi::endFrame via QPlatformBackingStore::rhiFlush/QWidgetRepaintManager::flush; 12 SIGSEGV, fault 0x61, in Qt QWidgetPrivate::shouldPaintOnScreen during paintSiblingsRecursive). No ResInsight frame between the handler and RiaGuiApplication::notify; frames 5-11 below endFrame are unsymbolized GL-driver internals. Env is uniform: RHEL 8.10, Qt 6.6.3, xcb/x11, GNOME, NVIDIA vGPU Q-profiles (A40-16Q, L40-16Q; driver 525.147.05 and 550.127.05), no remote hints or env overrides. Uniform vGPU environment points to driver/Qt-RHI interaction, not a ResInsight defect. Uncertain because it is not reproducible without that GPU stack, so no patch or test can be verified; candidate workaround QT_XCB_GL_INTEGRATION=xcb_egl untested.",
       "opm_issue": {
         "number": 15033,
@@ -10023,7 +10239,8 @@
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
         "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
-        "[31] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287"
+        "[31] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[32] __libc_start_main at :0"
       ],
       "signature_frames": [],
       "signature_id": "4b98ba7f3609",
@@ -10375,6 +10592,19 @@
             "2026.09.1": 26,
             "2026.11.1": 683,
             "2026.11.2-dev.01": 33
+          }
+        },
+        "2026-12-18": {
+          "count": 603,
+          "first_seen": "2026-11-18T22:10:46.465Z",
+          "last_seen": "2026-12-18T15:51:59.957Z",
+          "versions": {
+            "2026.02.2": 3,
+            "2026.06.1": 1,
+            "2026.09.0": 3,
+            "2026.09.1": 9,
+            "2026.11.1": 546,
+            "2026.11.2-dev.01": 41
           }
         }
       }
@@ -11881,6 +12111,50 @@
         }
       }
     },
+    "5a7bd9566be1": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[29] caf::ProgressInfoStatic::processEventsIfPossible() at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:802",
+        "[30] caf::ProgressTask::~ProgressTask() at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:78",
+        "[31] RifReaderOpmCommon::buildMetaData(RigEclipseCaseData*, caf::ProgressInfo&) at ResInsight/ApplicationLibCode/FileInterface/RifReaderOpmCommon.cpp:1130",
+        "[32] RifReaderOpmCommon::open(QString const&, RigEclipseCaseData*) at ResInsight/ApplicationLibCode/FileInterface/RifReaderOpmCommon.cpp:148",
+        "[33] RimEclipseResultCase::importGridAndResultMetaData(bool) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultCase.cpp:274",
+        "[34] RimEclipseCase::openReservoirCase() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseCase.cpp:1151",
+        "[35] RimStatisticsContourMap::computeStatisticsForMaps(std::vector<RimStatisticsContourMap*, std::allocator<RimStatisticsContourMap*> > const&) at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:780",
+        "[36] RimStatisticsContourMap::computeStatistics() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:659",
+        "[37] RimStatisticsContourMap::onComputeStatisticsClicked() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:631",
+        "[46] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[52] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[63] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[64] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "caf::ProgressInfoStatic::processEventsIfPossible",
+        "caf::ProgressTask::~ProgressTask",
+        "RifReaderOpmCommon::buildMetaData",
+        "RifReaderOpmCommon::open",
+        "RimEclipseResultCase::importGridAndResultMetaData"
+      ],
+      "signature_id": "5a7bd9566be1",
+      "status": "new",
+      "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
+      "weeks": {
+        "2026-12-18": {
+          "count": 2,
+          "first_seen": "2026-12-14T09:31:35.695Z",
+          "last_seen": "2026-12-18T11:02:29.325Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        }
+      }
+    },
     "5ae2e6f0153b": {
       "fix_commit": "d30d5e7817c8a2dd0894f28bc65cf044af5df5d4",
       "fixed_in": "2026.06.2-dev.02",
@@ -12307,7 +12581,7 @@
         "2026.09.1": false
       },
       "fixed_in": "2026.09.2-dev.03",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 14699,
@@ -12450,6 +12724,15 @@
             "2026.02.2": 1,
             "2026.06.1": 2,
             "2026.09.1": 8
+          }
+        },
+        "2026-12-18": {
+          "count": 4,
+          "first_seen": "2026-11-19T08:23:56.031Z",
+          "last_seen": "2026-11-27T19:38:55.168Z",
+          "versions": {
+            "2026.06.1": 1,
+            "2026.09.1": 3
           }
         }
       }
@@ -13430,7 +13713,9 @@
       }
     },
     "6be08276a122": {
-      "last_updated": "2026-12-14",
+      "fix_commit": "6f81f7b0fd305c0b2f629b99b482ee0eab9b8352",
+      "fixed_in": "2026.11.2-dev.01",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -13474,6 +13759,14 @@
       "top_frame": "RimGridCrossPlotDataSet::assignCurveDataGroups",
       "weeks": {
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-08T11:33:26.4Z",
+          "last_seen": "2026-12-08T11:33:26.4Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-08T11:33:26.4Z",
           "last_seen": "2026-12-08T11:33:26.4Z",
@@ -13670,12 +13963,7 @@
       }
     },
     "6eb7c64d280f": {
-      "fix_commit": "dd16739a37cb54825e86c0d0000c0e669614d736",
-      "fix_shipped": {
-        "2026.11.1": true
-      },
-      "fixed_in": "2026.06.2-dev.02",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RicWellPathExportCompletionDataFeature.cpp:163 in release 2026.11.1, which is propertyDialog.exec() (modal export dialog event loop), not the RimFracture::startMD null-template deref fixed by dd16739a37 (#14452, included in v2026.11.1). Findings: stack frames inside the dialog are unsymbolized so the real fault is unknown; likely a different bug than #14452. Uncertain because no ResInsight-side fault can be identified; 1 occurrence.",
       "opm_issue": {
         "number": 14452,
@@ -13725,6 +14013,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-23T09:40:19.595Z",
+          "last_seen": "2026-11-23T09:40:19.595Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-11-23T09:40:19.595Z",
           "last_seen": "2026-11-23T09:40:19.595Z",
@@ -14818,7 +15114,7 @@
     "76e7e40b4edc": {
       "fix_commit": "96aceb23a7e1bf6acd53183d484ab6ae2f8f9ab8",
       "fixed_in": "2026.06.0-RC_2",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 14168,
@@ -14918,6 +15214,14 @@
           "versions": {
             "2026.02.2": 1
           }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-10T11:27:12.992Z",
+          "last_seen": "2026-12-10T11:27:12.992Z",
+          "versions": {
+            "2026.02.2": 1
+          }
         }
       }
     },
@@ -14994,7 +15298,7 @@
       }
     },
     "793fc37829ff": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RiuFileDialogTools::getOpenFileNames (RicImportGridModelFeature). Findings: call is a plain QFileDialog::getOpenFileNames with DontUseNativeDialog; ResInsight code has no unsafe operation, fault is in Qt file dialog frames (unsymbolized) below it. Uncertain because no ResInsight-side fault is identifiable; 2 occurrences only.",
       "opm_issue": null,
       "pr": null,
@@ -15033,6 +15337,15 @@
           }
         },
         "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-30T15:04:07.15Z",
+          "last_seen": "2026-12-01T13:05:30.516Z",
+          "versions": {
+            "2026.11.1": 1,
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-18": {
           "count": 2,
           "first_seen": "2026-11-30T15:04:07.15Z",
           "last_seen": "2026-12-01T13:05:30.516Z",
@@ -15190,7 +15503,9 @@
       }
     },
     "7b694d245664": {
-      "last_updated": "2026-12-12",
+      "fix_commit": "f1217bc8c3f6f1cce3dd2f7bf615742cce21ff1f",
+      "fixed_in": "2026.11.2-dev.01",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 15315,
@@ -15243,6 +15558,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-29T19:58:13.477Z",
+          "last_seen": "2026-11-29T19:58:13.477Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-11-29T19:58:13.477Z",
           "last_seen": "2026-11-29T19:58:13.477Z",
@@ -15782,22 +16105,22 @@
       }
     },
     "86ee44795f72": {
-      "last_updated": "2026-11-21",
+      "last_updated": "2026-12-19",
       "notes": "Crash at cvf::OpenGLResourceManager::deleteOrphanedOglRcObjects (cvfOpenGLResourceManager.cpp:333) during paintGL. Frames 2-15 are unsymbolized, i.e. the fault is inside the GL driver in OglRc::deleteResource. The iteration/erase logic is correct. Uncertain because it is likely a driver/context issue (wrong or lost GL context) with no ResInsight-side unsafe operation identified.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
-        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:178",
-        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:310",
-        "[16] cvf::OpenGLResourceManager::deleteOrphanedOglRcObjects(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibRender/cvfOpenGLResourceManager.cpp:333",
-        "[17] cvf::RenderQueueBuilder::populateRenderQueue(cvf::RenderQueue*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRenderQueueBuilder.cpp:142",
-        "[18] cvf::Rendering::render(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRendering.cpp:246",
-        "[19] cvf::RenderSequence::render(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRenderSequence.cpp:211",
-        "[20] caf::Viewer::paintGL() at ResInsight/Fwk/AppFwk/cafViewer/cafViewer.cpp:912",
-        "[24] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[52] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[62] main at ResInsight/ApplicationExeCode/RiaMain.cpp:267",
-        "[63] __libc_start_main at :0"
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[15] cvf::OpenGLResourceManager::deleteOrphanedOglRcObjects(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibRender/cvfOpenGLResourceManager.cpp:333",
+        "[16] cvf::RenderQueueBuilder::populateRenderQueue(cvf::RenderQueue*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRenderQueueBuilder.cpp:142",
+        "[17] cvf::Rendering::render(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRendering.cpp:246",
+        "[18] cvf::RenderSequence::render(cvf::OpenGLContext*) at ResInsight/Fwk/VizFwk/LibViewing/cvfRenderSequence.cpp:211",
+        "[19] caf::Viewer::paintGL() at ResInsight/Fwk/AppFwk/cafViewer/cafViewer.cpp:912",
+        "[23] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[51] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[61] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[62] __libc_start_main at :0"
       ],
       "signature_frames": [
         "cvf::OpenGLResourceManager::deleteOrphanedOglRcObjects",
@@ -15840,6 +16163,14 @@
           "last_seen": "2026-10-28T18:59:31.059Z",
           "versions": {
             "2026.09.1": 2
+          }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-14T14:22:32.589Z",
+          "last_seen": "2026-12-14T14:22:32.589Z",
+          "versions": {
+            "2026.11.1": 1
           }
         }
       }
@@ -15927,7 +16258,9 @@
       }
     },
     "885205f48d40": {
-      "last_updated": "2026-12-14",
+      "fix_commit": "6f81f7b0fd305c0b2f629b99b482ee0eab9b8352",
+      "fixed_in": "2026.11.2-dev.01",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -15963,6 +16296,14 @@
       "top_frame": "RiuQwtCurvePointTracker::~RiuQwtCurvePointTracker",
       "weeks": {
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-07T13:29:53.539Z",
+          "last_seen": "2026-12-07T13:29:53.539Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-07T13:29:53.539Z",
           "last_seen": "2026-12-07T13:29:53.539Z",
@@ -16293,7 +16634,7 @@
       }
     },
     "8e3c4902e9fc": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Abort inside Qt QRhi::endFrame (rhiFlush during widget repaint) while the non-native file dialog runs; no ResInsight frame at fault. Likely graphics driver / remote display. Uncertain because the fault is in Qt/driver code. Same QRhi::endFrame abort as #15033.",
       "opm_issue": {
         "number": 15033,
@@ -16371,6 +16712,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-03T09:08:08.837Z",
+          "last_seen": "2026-12-03T09:08:08.837Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-03T09:08:08.837Z",
           "last_seen": "2026-12-03T09:08:08.837Z",
@@ -16806,6 +17155,45 @@
         }
       }
     },
+    "93ed8c2daae6": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:331",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:472",
+        "[3] RimSurface::surfaceData() at ResInsight/ApplicationLibCode/ProjectDataModel/Surfaces/RimSurface.cpp:226",
+        "[4] RivSurfacePartMgr::appendNativeGeometryPartsToModel(cvf::ModelBasicList*, cvf::Transform*) at ResInsight/ApplicationLibCode/ModelVisualization/Surfaces/RivSurfacePartMgr.cpp:86",
+        "[5] RimSurfaceInViewCollection::appendPartsToModel(cvf::ModelBasicList*, cvf::Transform*, bool) at ResInsight/ApplicationLibCode/ProjectDataModel/Surfaces/RimSurfaceInViewCollection.cpp:382",
+        "[6] RimGeneric3dView::onCreateDisplayModel() at ResInsight/ApplicationLibCode/ProjectDataModel/RimGeneric3dView.cpp:387",
+        "[7] Rim3dView::createDisplayModelAndRedraw() at ResInsight/ApplicationLibCode/ProjectDataModel/Rim3dView.cpp:775",
+        "[8] RiaViewRedrawScheduler::updateAndRedrawScheduledViews() at ResInsight/ApplicationLibCode/Application/RiaViewRedrawScheduler.cpp:104",
+        "[13] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:2068",
+        "[23] main at ResInsight/ApplicationExeCode/RiaMain.cpp:303",
+        "[24] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "RimSurface::surfaceData",
+        "RivSurfacePartMgr::appendNativeGeometryPartsToModel",
+        "RimSurfaceInViewCollection::appendPartsToModel",
+        "RimGeneric3dView::onCreateDisplayModel",
+        "Rim3dView::createDisplayModelAndRedraw"
+      ],
+      "signature_id": "93ed8c2daae6",
+      "status": "new",
+      "top_frame": "RimSurface::surfaceData",
+      "weeks": {
+        "2026-12-18": {
+          "count": 2,
+          "first_seen": "2026-12-14T11:13:23.753Z",
+          "last_seen": "2026-12-14T11:22:05.508Z",
+          "versions": {
+            "2026.11.2-dev.01": 2
+          }
+        }
+      }
+    },
     "945df3949c34": {
       "fix_commit": "4770abda8ee7179a5d555200e027bc4bf2384434",
       "fixed_in": "2026.09.2-dev.03",
@@ -16957,7 +17345,7 @@
     "94b235a335b1": {
       "fix_commit": "d949d963af7c3802cccbc7d91e20f6832994cb27",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
@@ -16983,8 +17371,8 @@
         "[16] caf::PdmChildArrayField<RimEclipseCase*>::deleteChildren() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmCore/cafPdmChildArrayField.inl:180",
         "[17] caf::PdmChildArrayField<RimEclipseCase*>::~PdmChildArrayField() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmCore/cafPdmChildArrayField.inl:16",
         "[18] RimCaseCollection::~RimCaseCollection() at ResInsight/ApplicationLibCode/ProjectDataModel/RimCaseCollection.h:36",
-        "[19] caf::PdmChildField<RimCaseCollection*>::~PdmChildField() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmCore/cafPdmChildField.inl:80",
-        "[20] RimReservoirGridEnsemble::~RimReservoirGridEnsemble() at ResInsight/ApplicationLibCode/ProjectDataModel/RimReservoirGridEnsemble.cpp:141",
+        "[19] RimIdenticalGridCaseGroup::~RimIdenticalGridCaseGroup() at ResInsight/ApplicationLibCode/ProjectDataModel/RimIdenticalGridCaseGroup.cpp:97",
+        "[20] RimIdenticalGridCaseGroup::~RimIdenticalGridCaseGroup() at ResInsight/ApplicationLibCode/ProjectDataModel/RimIdenticalGridCaseGroup.cpp:99",
         "[21] RicDeleteItemExec::redo() at ResInsight/ApplicationLibCode/Commands/RicDeleteItemExec.cpp:67",
         "[22] RicDeleteItemFeature::deleteObject(caf::PdmObject*) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:128",
         "[23] RicDeleteItemFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:68",
@@ -17049,6 +17437,14 @@
           "last_seen": "2026-11-20T10:17:26.516Z",
           "versions": {
             "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
+          "count": 4,
+          "first_seen": "2026-11-20T10:17:26.516Z",
+          "last_seen": "2026-12-18T07:19:57.89Z",
+          "versions": {
+            "2026.11.1": 4
           }
         }
       }
@@ -17438,7 +17834,9 @@
       }
     },
     "97899d10a574": {
-      "last_updated": "2026-12-12",
+      "fix_commit": "52e79739fc33c27d906fa90c7bbae3d072f0ea12",
+      "fixed_in": "2026.11.2-dev.01",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 15317,
@@ -17479,6 +17877,15 @@
           }
         },
         "2026-12-11": {
+          "count": 4,
+          "first_seen": "2026-11-29T18:15:51.776Z",
+          "last_seen": "2026-11-30T08:56:57.165Z",
+          "versions": {
+            "2026.11.1": 3,
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-18": {
           "count": 4,
           "first_seen": "2026-11-29T18:15:51.776Z",
           "last_seen": "2026-11-30T08:56:57.165Z",
@@ -18182,7 +18589,7 @@
       }
     },
     "9ead218e17a7": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RivGridPartMgr::updateCellEdgeResultColor (m_surfaceFaces->setEffect, cvf::ref<Effect>::swap on Part::m_effects[0]) during animation timer frame change in 2026.11.1; 2 reports. m_surfaceFaces is null-checked and the effect from createCellEdgeEffect is a ref-counted value, so no unguarded null/out-of-range access is visible; fault implies a dangling Part or heap corruption. Uncertain because there is no reproducer and the cause cannot be established from the stack.",
       "opm_issue": null,
       "pr": null,
@@ -18230,6 +18637,14 @@
           }
         },
         "2026-12-11": {
+          "count": 2,
+          "first_seen": "2026-11-23T08:42:49.42Z",
+          "last_seen": "2026-11-23T09:19:41.113Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        },
+        "2026-12-18": {
           "count": 2,
           "first_seen": "2026-11-23T08:42:49.42Z",
           "last_seen": "2026-11-23T09:19:41.113Z",
@@ -19382,7 +19797,7 @@
     "af23fb5d0598": {
       "fix_commit": "63eaa1266d17bb4ff01c42869db8a3fc577a8993",
       "fixed_in": "2026.09.2-dev.01",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 14848,
@@ -19484,6 +19899,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-03T14:25:23.805Z",
+          "last_seen": "2026-12-03T14:25:23.805Z",
+          "versions": {
+            "2026.09.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-03T14:25:23.805Z",
           "last_seen": "2026-12-03T14:25:23.805Z",
@@ -20058,26 +20481,25 @@
       }
     },
     "b6ede2e680df": {
-      "last_updated": "2026-11-07",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RifOdbReader::frameTimes, uncaught exception from inside the ODB API. Findings: step index mapping and frame loop bounds are consistent; the throw is inside ODB (frames 6-29 unsymbolized). Uncertain because the root cause is likely a truncated or in-progress ODB file that can't be reproduced; a catch-all in frameTimes would hide it rather than fix it.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
-        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:178",
-        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:310",
-        "[5] manageTerminate() at ResInsight/ApplicationExeCode/RiaMainTools.cpp:249",
-        "[30] RifOdbReader::frameTimes(int) const at ResInsight/ApplicationLibCode/GeoMech/OdbReader/RifOdbReader.cpp:479",
-        "[31] RifOdbReader::frameCount(int) const at ResInsight/ApplicationLibCode/GeoMech/OdbReader/RifOdbReader.cpp:497",
-        "[32] RiuFemTimeHistoryResultAccessor::computeTimeHistoryData() at ResInsight/ApplicationLibCode/UserInterface/RiuFemTimeHistoryResultAccessor.cpp:178",
-        "[33] RiuFemTimeHistoryResultAccessor::RiuFemTimeHistoryResultAccessor(RigGeoMechCaseData*, RigFemResultAddress, unsigned long, int, int, cvf::Vector3<double> const&) at ResInsight/ApplicationLibCode/UserInterface/RiuFemTimeHistoryResultAccessor.cpp:53",
-        "[34] std::__detail::_MakeUniq<RiuFemTimeHistoryResultAccessor>::__single_object std::make_unique<RiuFemTimeHistoryResultAccessor, RigGeoMechCaseData*, RigFemResultAddress, unsigned long const&, int, int const&, cvf::Vector3<double>&>(RigGeoMechCaseData*&&, RigFemResultAddress&&, unsigned long const&, int&&, int const&, cvf::Vector3<double>&) at /opt/rh/gcc-toolset-13/root/usr/include/c++/13/bits/unique_ptr.h:1070",
-        "[35] RiuSelectionChangedHandler::handleItemAppended(RiuSelectionItem const*) const at ResInsight/ApplicationLibCode/UserInterface/RiuSelectionChangedHandler.cpp:121",
-        "[36] RiuCellAndNncPickEventHandler::handle3dPickEvent(Ric3dPickEvent const&) at ResInsight/ApplicationLibCode/UserInterface/RiuCellAndNncPickEventHandler.cpp:474",
-        "[37] RiuViewerCommands::handlePickAction(int, int, QFlags<Qt::KeyboardModifier>) at ResInsight/ApplicationLibCode/UserInterface/RiuViewerCommands.cpp:756",
-        "[41] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[47] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1879",
-        "[58] main at ResInsight/ApplicationExeCode/RiaMain.cpp:267",
-        "[59] __libc_start_main at :0"
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageTerminate() at ResInsight/ApplicationExeCode/RiaMainTools.cpp:330",
+        "[26] RifOdbReader::frameTimes(int) const at ResInsight/ApplicationLibCode/GeoMech/OdbReader/RifOdbReader.cpp:482",
+        "[27] RifOdbReader::frameCount(int) const at ResInsight/ApplicationLibCode/GeoMech/OdbReader/RifOdbReader.cpp:500",
+        "[28] RiuFemTimeHistoryResultAccessor::computeTimeHistoryData() at ResInsight/ApplicationLibCode/UserInterface/RiuFemTimeHistoryResultAccessor.cpp:178",
+        "[29] RiuFemTimeHistoryResultAccessor::RiuFemTimeHistoryResultAccessor(RigGeoMechCaseData*, RigFemResultAddress, unsigned long, int, int, cvf::Vector3<double> const&) at ResInsight/ApplicationLibCode/UserInterface/RiuFemTimeHistoryResultAccessor.cpp:53",
+        "[30] std::__detail::_MakeUniq<RiuFemTimeHistoryResultAccessor>::__single_object std::make_unique<RiuFemTimeHistoryResultAccessor, RigGeoMechCaseData*, RigFemResultAddress, unsigned long const&, int, int const&, cvf::Vector3<double>&>(RigGeoMechCaseData*&&, RigFemResultAddress&&, unsigned long const&, int&&, int const&, cvf::Vector3<double>&) at /opt/rh/gcc-toolset-13/root/usr/include/c++/13/bits/unique_ptr.h:1070",
+        "[31] RiuSelectionChangedHandler::handleItemAppended(RiuSelectionItem const*) const at ResInsight/ApplicationLibCode/UserInterface/RiuSelectionChangedHandler.cpp:126",
+        "[32] RiuCellAndNncPickEventHandler::handle3dPickEvent(Ric3dPickEvent const&) at ResInsight/ApplicationLibCode/UserInterface/RiuCellAndNncPickEventHandler.cpp:474",
+        "[33] RiuViewerCommands::handlePickAction(int, int, QFlags<Qt::KeyboardModifier>) at ResInsight/ApplicationLibCode/UserInterface/RiuViewerCommands.cpp:785",
+        "[37] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[43] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[54] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[55] __libc_start_main at :0"
       ],
       "signature_frames": [
         "manageTerminate",
@@ -20144,6 +20566,14 @@
           "last_seen": "2026-10-13T10:43:22.461Z",
           "versions": {
             "2026.09.0": 2
+          }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-18T11:28:24.829Z",
+          "last_seen": "2026-12-18T11:28:24.829Z",
+          "versions": {
+            "2026.11.1": 1
           }
         }
       }
@@ -20668,7 +21098,9 @@
       }
     },
     "bb10a352aaaf": {
-      "last_updated": "2026-12-12",
+      "fix_commit": "52e79739fc33c27d906fa90c7bbae3d072f0ea12",
+      "fixed_in": "2026.11.2-dev.01",
+      "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
         "number": 15317,
@@ -20707,6 +21139,14 @@
           }
         },
         "2026-12-11": {
+          "count": 5,
+          "first_seen": "2026-11-30T08:55:52.098Z",
+          "last_seen": "2026-12-01T08:26:30.663Z",
+          "versions": {
+            "2026.11.1": 5
+          }
+        },
+        "2026-12-18": {
           "count": 5,
           "first_seen": "2026-11-30T08:55:52.098Z",
           "last_seen": "2026-12-01T08:26:30.663Z",
@@ -20985,7 +21425,7 @@
       }
     },
     "beda1c70d6a4": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RiuFileDialogTools::getOpenFileNames (RicImportWellPaths). Findings: same as 793fc37829ff - plain QFileDialog call, fault inside Qt dialog frames. Uncertain because no ResInsight-side fault is identifiable; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
@@ -21023,6 +21463,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-03T14:18:28.784Z",
+          "last_seen": "2026-12-03T14:18:28.784Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-03T14:18:28.784Z",
           "last_seen": "2026-12-03T14:18:28.784Z",
@@ -22737,7 +23185,7 @@
       }
     },
     "c84d187cbb83": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash in cvf::Vector3<double>(Vector3<float>) copy at cvfVector3.inl:104. Findings: stack has no caller frames below the signal handler so the calling code cannot be located. Uncertain because the origin is unknown; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
@@ -22770,6 +23218,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-26T13:56:26.756Z",
+          "last_seen": "2026-11-26T13:56:26.756Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-11-26T13:56:26.756Z",
           "last_seen": "2026-11-26T13:56:26.756Z",
@@ -23030,6 +23486,50 @@
         }
       }
     },
+    "ccc9bb63a709": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[5] cvf::AssertHandlerConsole::handleAssert(char const*, int, char const*, char const*) at ResInsight/Fwk/VizFwk/LibCore/cvfAssert.cpp:125",
+        "[6] cvf::Camera::setProjectionAsOrtho(double, double, double) at ResInsight/Fwk/VizFwk/LibRender/cvfCamera.cpp:265",
+        "[7] caf::Viewer::enableParallelProjection(bool) at ResInsight/Fwk/AppFwk/cafViewer/cafViewer.cpp:1605",
+        "[8] RimEclipseView::fieldChangedByUi(caf::PdmFieldHandle const*, QVariant const&, QVariant const&) at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:522",
+        "[9] RiaGrpcServiceInterface::copyPdmObjectFromRipsToCaf(rips::PdmObject const*, caf::PdmObjectHandle*) at ResInsight/GrpcInterface/RiaGrpcServiceInterface.cpp:257",
+        "[10] RiaGrpcPdmObjectService::UpdateExistingPdmObject(grpc::ServerContext*, rips::PdmObject const*, rips::Empty*) at ResInsight/GrpcInterface/RiaGrpcPdmObjectService.cpp:445",
+        "[11] grpc::Status std::__invoke_impl<grpc::Status, grpc::Status (RiaGrpcPdmObjectService::*&)(grpc::ServerContext*, rips::PdmObject const*, rips::Empty*), RiaGrpcPdmObjectService&, grpc::ServerContext*, rips::PdmObject const*, rips::Empty*>(std::__invoke_memfun_ref, grpc::Status (RiaGrpcPdmObjectService::*&)(grpc::ServerContext*, rips::PdmObject const*, rips::Empty*), RiaGrpcPdmObjectService&, grpc::ServerContext*&&, rips::PdmObject const*&&, rips::Empty*&&) at /opt/rh/gcc-toolset-13/root/usr/include/c++/13/bits/invoke.h:67",
+        "[12] std::function<grpc::Status (RiaGrpcPdmObjectService&, grpc::ServerContext*, rips::PdmObject const*, rips::Empty*)>::operator()(RiaGrpcPdmObjectService&, grpc::ServerContext*, rips::PdmObject const*, rips::Empty*) const at /opt/rh/gcc-toolset-13/root/usr/include/c++/13/bits/std_function.h:591",
+        "[13] RiaGrpcServerImpl::processAllQueuedRequests() at ResInsight/GrpcInterface/RiaGrpcServer.cpp:219",
+        "[14] RiaGrpcApplicationInterface::processRequests() at ResInsight/GrpcInterface/RiaGrpcApplicationInterface.cpp:115",
+        "[15] RiaGrpcGuiApplication::doIdleProcessing() at ResInsight/ApplicationExeCode/RiaGrpcGuiApplication.cpp:66",
+        "[20] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[30] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[31] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "cvf::Camera::setProjectionAsOrtho",
+        "caf::Viewer::enableParallelProjection",
+        "RimEclipseView::fieldChangedByUi",
+        "RiaGrpcServiceInterface::copyPdmObjectFromRipsToCaf",
+        "RiaGrpcPdmObjectService::UpdateExistingPdmObject"
+      ],
+      "signature_id": "ccc9bb63a709",
+      "status": "new",
+      "top_frame": "cvf::Camera::setProjectionAsOrtho",
+      "weeks": {
+        "2026-12-18": {
+          "count": 2,
+          "first_seen": "2026-12-17T07:42:16.992Z",
+          "last_seen": "2026-12-17T07:47:45.767Z",
+          "versions": {
+            "2026.11.1": 2
+          }
+        }
+      }
+    },
     "cd0b3b9fb17a": {
       "fix_commit": "44e32b840ba72af324d08e2df536185de5932b8a",
       "fixed_in": "2026.06.0-RC_4",
@@ -23200,7 +23700,7 @@
       }
     },
     "cd35d3fa6bc1": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash is inside QMenu::exec nested event loop in RiuRelativePermeabilityPlotPanel::contextMenuEvent (menu.exec is the only code; no unsafe access). Abort is in Qt QRhi::endFrame (rhiFlush during widget repaint), no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": {
         "number": 15033,
@@ -23256,6 +23756,14 @@
           "versions": {
             "2026.11.1": 1
           }
+        },
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-11-19T10:40:22.063Z",
+          "last_seen": "2026-11-19T10:40:22.063Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -23300,6 +23808,46 @@
           "count": 5,
           "first_seen": "2026-03-25T10:06:48.53Z",
           "last_seen": "2026-03-25T12:55:49.978Z"
+        }
+      }
+    },
+    "d0749b45d4a8": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[21] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[29] caf::ProgressInfoStatic::processEventsIfPossible() at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:802",
+        "[30] caf::ProgressInfo::task(QString const&, int) at ResInsight/Fwk/AppFwk/cafUserInterface/cafProgressInfo.cpp:217",
+        "[31] RimStatisticsContourMap::computeStatisticsForMaps(std::vector<RimStatisticsContourMap*, std::allocator<RimStatisticsContourMap*> > const&) at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:773",
+        "[32] RimStatisticsContourMap::computeStatistics() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:659",
+        "[33] RimStatisticsContourMap::onComputeStatisticsClicked() at ResInsight/ApplicationLibCode/ProjectDataModel/ContourMap/RimStatisticsContourMap.cpp:631",
+        "[42] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[48] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[59] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[60] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "caf::ProgressInfoStatic::processEventsIfPossible",
+        "caf::ProgressInfo::task",
+        "RimStatisticsContourMap::computeStatisticsForMaps",
+        "RimStatisticsContourMap::computeStatistics",
+        "RimStatisticsContourMap::onComputeStatisticsClicked"
+      ],
+      "signature_id": "d0749b45d4a8",
+      "status": "new",
+      "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
+      "weeks": {
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-18T09:55:56.011Z",
+          "last_seen": "2026-12-18T09:55:56.011Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -24251,7 +24799,7 @@
       }
     },
     "da3d98fb7192": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash copying RigEclipseResultAddress in RigCaseCellResultsData::existingResults() inlined into RimReservoirCellResultsStorage::setupBeforeSave (save project). Findings: code itself is safe; likely a dangling RimReservoirCellResultsStorage::m_cellResults raw pointer (never cleared when results data is destroyed) or corrupted m_resultInfos, but no path to it was confirmed. Uncertain because no repro and no confirmed lifetime bug; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
@@ -24300,6 +24848,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-12-01T14:47:50.823Z",
+          "last_seen": "2026-12-01T14:47:50.823Z",
+          "versions": {
+            "2026.11.1": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-12-01T14:47:50.823Z",
           "last_seen": "2026-12-01T14:47:50.823Z",
@@ -24957,7 +25513,7 @@
       }
     },
     "e01a932c7977": {
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash at RiuFileDialogTools::getOpenFileName (RicOpenProjectFeature). Findings: plain QFileDialog::getOpenFileName with DontUseNativeDialog; fault inside Qt dialog frames. Uncertain because no ResInsight-side fault is identifiable; 1 occurrence.",
       "opm_issue": null,
       "pr": null,
@@ -24999,6 +25555,14 @@
           }
         },
         "2026-12-11": {
+          "count": 1,
+          "first_seen": "2026-11-21T22:05:58.469Z",
+          "last_seen": "2026-11-21T22:05:58.469Z",
+          "versions": {
+            "2026.11.2-dev.01": 1
+          }
+        },
+        "2026-12-18": {
           "count": 1,
           "first_seen": "2026-11-21T22:05:58.469Z",
           "last_seen": "2026-11-21T22:05:58.469Z",
@@ -25323,6 +25887,48 @@
           "count": 2,
           "first_seen": "2026-04-15T14:15:22.538Z",
           "last_seen": "2026-04-15T14:15:22.538Z"
+        }
+      }
+    },
+    "e38a3df25ec1": {
+      "last_updated": "2026-12-19",
+      "notes": "",
+      "opm_issue": null,
+      "pr": null,
+      "representative_stack": [
+        "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
+        "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
+        "[3] std::vector<std::pair<caf::PdmFieldCapability*, bool>, std::allocator<std::pair<caf::PdmFieldCapability*, bool> > >::size() const at /opt/rh/gcc-toolset-13/root/usr/include/c++/13/bits/stl_vector.h:993",
+        "[4] caf::PdmUiTableViewQModel::data(QModelIndex const&, int) const at ResInsight/Fwk/AppFwk/cafUserInterface/cafPdmUiTableViewQModel.cpp:211",
+        "[15] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[22] operator() at ResInsight/Fwk/AppFwk/cafUserInterface/cafPdmUiFormLayoutObjectEditor.cpp:82",
+        "[23] caf::PdmUiFormLayoutObjectEditor::configureAndUpdateUi(QString const&) at ResInsight/Fwk/AppFwk/cafUserInterface/cafPdmUiFormLayoutObjectEditor.cpp:780",
+        "[24] caf::PdmUiEditorHandle::updateUi() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmUiCore/cafPdmUiEditorHandle.cpp:92",
+        "[25] caf::PdmUiItem::updateConnectedEditors() const at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmUiCore/cafPdmUiItem.cpp:495",
+        "[26] RicUserDefinedCalculatorUi::onDeleteCalculationClicked() at ResInsight/ApplicationLibCode/Commands/RicUserDefinedCalculatorUi.cpp:225",
+        "[35] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[41] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[53] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[54] __libc_start_main at :0"
+      ],
+      "signature_frames": [
+        "std::vector<std::pair<caf::PdmFieldCapability*, bool>, std::allocator<std::pair<caf::PdmFieldCapability*, bool> > >::size",
+        "caf::PdmUiTableViewQModel::data",
+        "operator",
+        "caf::PdmUiFormLayoutObjectEditor::configureAndUpdateUi",
+        "caf::PdmUiEditorHandle::updateUi"
+      ],
+      "signature_id": "e38a3df25ec1",
+      "status": "new",
+      "top_frame": "std::vector<std::pair<caf::PdmFieldCapability*, bool>, std::allocator<std::pair<caf::PdmFieldCapability*, bool> > >::size",
+      "weeks": {
+        "2026-12-18": {
+          "count": 1,
+          "first_seen": "2026-12-16T09:30:53.645Z",
+          "last_seen": "2026-12-16T09:30:53.645Z",
+          "versions": {
+            "2026.11.1": 1
+          }
         }
       }
     },
@@ -26711,7 +27317,7 @@
     "f3d2f3e86a63": {
       "fix_commit": "36357bc26db71dd933881774073c3af0adb49873",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "Crash in well_state_alloc_from_file2 (inlined into readWellCells): IWEL is indexed but its data cannot be read, so the keyword lookup returns NULL. Fixed by guarding the NULL keywords in well_state.cpp.",
       "opm_issue": {
         "number": 14144,
@@ -26871,13 +27477,21 @@
           "versions": {
             "2026.11.1": 2
           }
+        },
+        "2026-12-18": {
+          "count": 2,
+          "first_seen": "2026-11-30T14:34:35.663Z",
+          "last_seen": "2026-12-02T12:48:47.445Z",
+          "versions": {
+            "2026.11.1": 2
+          }
         }
       }
     },
     "f4394a37498f": {
       "fix_commit": "23ab3f03968c3c57a60a66b746f90b9ce6823dcf",
       "fixed_in": "2026.11.2-dev.01",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-19",
       "notes": "2026.11.1 report still hits pure-virtual autoName() via ~Rim3dView -> removeWindowFromDock -> view selection. Fixed by #15233 (bda369b851, merged 2026-11-23, after v2026.11.1) by blocking view selection during dock removal; not yet shipped.",
       "opm_issue": {
         "number": 14699,
@@ -26906,17 +27520,23 @@
         "[44] RimDockWindowController::removeWindowFromDock() at ResInsight/ApplicationLibCode/ProjectDataModel/RimDockWindowController.cpp:86",
         "[45] Rim3dView::~Rim3dView() at ResInsight/ApplicationLibCode/ProjectDataModel/Rim3dView.cpp:207",
         "[46] RimEclipseView::~RimEclipseView() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseView.cpp:291",
-        "[47] RicDeleteItemExec::redo() at ResInsight/ApplicationLibCode/Commands/RicDeleteItemExec.cpp:67",
-        "[48] RicDeleteItemFeature::deleteObject(caf::PdmObject*) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:128",
-        "[49] RicDeleteItemFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:68",
-        "[50] caf::CmdFeature::actionTriggered(bool) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFeature.cpp:176",
-        "[59] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[47] caf::PdmChildArrayField<RimEclipseView*>::deleteChildren() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmCore/cafPdmChildArrayField.inl:180",
+        "[48] caf::PdmChildArrayField<RimEclipseView*>::~PdmChildArrayField() at ResInsight/Fwk/AppFwk/cafProjectDataModel/cafPdmCore/cafPdmChildArrayField.inl:16",
+        "[49] RimEclipseViewCollection::~RimEclipseViewCollection() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseViewCollection.cpp:57",
+        "[50] RimEclipseViewCollection::~RimEclipseViewCollection() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseViewCollection.cpp:57",
+        "[51] RimEclipseCase::~RimEclipseCase() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseCase.cpp:170",
+        "[52] RimEclipseResultCase::~RimEclipseResultCase() at ResInsight/ApplicationLibCode/ProjectDataModel/RimEclipseResultCase.cpp:664",
+        "[53] RicDeleteItemExec::redo() at ResInsight/ApplicationLibCode/Commands/RicDeleteItemExec.cpp:67",
+        "[54] RicDeleteItemFeature::deleteObject(caf::PdmObject*) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:128",
+        "[55] RicDeleteItemFeature::onActionTriggered(bool) at ResInsight/ApplicationLibCode/Commands/RicDeleteItemFeature.cpp:68",
+        "[56] caf::CmdFeature::actionTriggered(bool) at ResInsight/Fwk/AppFwk/cafCommand/cafCmdFeature.cpp:176",
         "[65] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
-        "[77] RiuMainWindow::customMenuRequested(QPoint const&) at ResInsight/ApplicationLibCode/UserInterface/RiuMainWindow.cpp:2268",
-        "[85] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
-        "[90] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
-        "[101] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
-        "[102] __libc_start_main at :0"
+        "[71] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[83] RiuMainWindow::customMenuRequested(QPoint const&) at ResInsight/ApplicationLibCode/UserInterface/RiuMainWindow.cpp:2268",
+        "[91] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[96] RiaGuiApplication::notify(QObject*, QEvent*) at ResInsight/ApplicationLibCode/Application/RiaGuiApplication.cpp:1957",
+        "[107] main at ResInsight/ApplicationExeCode/RiaMain.cpp:287",
+        "[108] __libc_start_main at :0"
       ],
       "signature_frames": [
         "manageTerminate",
@@ -27054,6 +27674,15 @@
           "versions": {
             "2026.09.0": 2,
             "2026.11.1": 3
+          }
+        },
+        "2026-12-18": {
+          "count": 6,
+          "first_seen": "2026-11-19T17:37:29.029Z",
+          "last_seen": "2026-12-14T13:47:51.286Z",
+          "versions": {
+            "2026.09.0": 2,
+            "2026.11.1": 4
           }
         }
       }
@@ -28073,6 +28702,12 @@
       "skipped_old_version": 106,
       "total_rows": 820,
       "unique_stacks": 33
+    },
+    "2026-12-18": {
+      "csv": "2026-12-18-query_data.csv",
+      "skipped_old_version": 94,
+      "total_rows": 672,
+      "unique_stacks": 37
     }
   }
 }
