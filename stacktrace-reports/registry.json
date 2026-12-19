@@ -3690,7 +3690,6 @@
         "2026.09.0": true,
         "2026.11.1": true
       },
-      "fixed_in": "2026.09.2-dev.02",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
@@ -3699,10 +3698,10 @@
         "url": "https://github.com/OPM/ResInsight/issues/14901"
       },
       "pr": {
-        "branch": "crash-triage-corrupt-file-guards",
-        "number": 14902,
-        "state": "MERGED",
-        "url": "https://github.com/OPM/ResInsight/pull/14902"
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -3731,7 +3730,7 @@
         "RiaImportEclipseCaseTools::openEclipseCasesFromFile"
       ],
       "signature_id": "1a992e729555",
-      "status": "resolved",
+      "status": "pr-open",
       "top_frame": "RifReaderEclipseOutput::loadAllGrids",
       "weeks": {
         "2026-04-29": {
@@ -9311,7 +9310,7 @@
     },
     "4627d42ac939": {
       "last_updated": "2026-12-19",
-      "notes": "",
+      "notes": "Crash in RiaActiveCellResultsStateHandler::initResultAccess (inlined at RiaGrpcPropertiesService.cpp:119). Result index and time step are validated before the call. Likely an out-of-range read in the inactive-cell filter loop when the result vector size is neither active nor total cell count. Uncertain because it was seen only on a 2026.11.2-dev.01 build during the #15346 result calculator refactor (3 hits in one minute) and could not be reproduced.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -9333,7 +9332,7 @@
         "RiaGrpcConsoleApplication::doIdleProcessing"
       ],
       "signature_id": "4627d42ac939",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "RiaCellResultsStateHandler::init",
       "weeks": {
         "2026-12-18": {
@@ -12113,7 +12112,7 @@
     },
     "5a7bd9566be1": {
       "last_updated": "2026-12-19",
-      "notes": "",
+      "notes": "Crash in an event dispatched by ProgressInfoStatic::processEventsIfPossible while RimStatisticsContourMap::computeStatisticsForMaps opens cases. Frames between notify and the fault are unsymbolized, so the re-entered handler is unknown. A ProgressInfoEventProcessingBlocker (as in RimWellPathCollection) would avoid re-entrancy but also freeze the progress dialog; uncertain which object is deleted or modified.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -12142,7 +12141,7 @@
         "RimEclipseResultCase::importGridAndResultMetaData"
       ],
       "signature_id": "5a7bd9566be1",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
       "weeks": {
         "2026-12-18": {
@@ -17159,7 +17158,12 @@
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:331",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:472",
@@ -17181,7 +17185,7 @@
         "Rim3dView::createDisplayModelAndRedraw"
       ],
       "signature_id": "93ed8c2daae6",
-      "status": "new",
+      "status": "pr-open",
       "top_frame": "RimSurface::surfaceData",
       "weeks": {
         "2026-12-18": {
@@ -23490,7 +23494,12 @@
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -23517,7 +23526,7 @@
         "RiaGrpcPdmObjectService::UpdateExistingPdmObject"
       ],
       "signature_id": "ccc9bb63a709",
-      "status": "new",
+      "status": "pr-open",
       "top_frame": "cvf::Camera::setProjectionAsOrtho",
       "weeks": {
         "2026-12-18": {
