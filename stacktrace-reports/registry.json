@@ -2978,7 +2978,6 @@
       "fix_shipped": {
         "2026.11.1": true
       },
-      "fixed_in": "2026.09.2-dev.02",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
@@ -2987,10 +2986,10 @@
         "url": "https://github.com/OPM/ResInsight/issues/14287"
       },
       "pr": {
-        "branch": "crash-triage-batch-oct-2026\r",
-        "number": 14919,
-        "state": "MERGED",
-        "url": "https://github.com/OPM/ResInsight/pull/14919"
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
@@ -3018,7 +3017,7 @@
         "RimEclipseResultDefinitionTools::updateLegendForFlowDiagnostics"
       ],
       "signature_id": "167ae9f4735f",
-      "status": "resolved",
+      "status": "pr-open",
       "top_frame": "RigFlowDiagResults::calculateDerivedResult",
       "weeks": {
         "2026-06-12": {
@@ -5153,7 +5152,12 @@
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -5186,7 +5190,7 @@
         "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively"
       ],
       "signature_id": "25f92bcf76b6",
-      "status": "new",
+      "status": "pr-open",
       "top_frame": "RigEclipseResultInfo::needsToBeStored",
       "weeks": {
         "2026-12-18": {
@@ -6072,7 +6076,12 @@
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -6096,7 +6105,7 @@
         "caf::CmdUiCommandSystemImpl::fieldChangedCommand"
       ],
       "signature_id": "2fafbfa390e6",
-      "status": "new",
+      "status": "pr-open",
       "top_frame": "RimWellConnectivityTable::syncSelectedInjectorsFromProducerSelection",
       "weeks": {
         "2026-12-18": {
@@ -6746,7 +6755,7 @@
     },
     "33e317ef494e": {
       "last_updated": "2026-12-19",
-      "notes": "",
+      "notes": "Abort (SIGABRT) inside Qt QRhi::endFrame (rhiFlush during widget repaint) while caf::ProgressInfo processes events in RimEclipseCase::computeCachedData, called from RimStatisticsContourMap::computeStatisticsForMaps; no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -6774,7 +6783,7 @@
         "RimEclipseCase::openReservoirCase"
       ],
       "signature_id": "33e317ef494e",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
       "weeks": {
         "2026-12-18": {
@@ -23822,7 +23831,7 @@
     },
     "d0749b45d4a8": {
       "last_updated": "2026-12-19",
-      "notes": "",
+      "notes": "Abort (SIGABRT) inside Qt QRhi::endFrame (rhiFlush during widget repaint) while caf::ProgressInfo processes events in RimStatisticsContourMap::computeStatisticsForMaps (also seen below RifReaderOpmCommon::buildMetaData); no ResInsight frame at fault. Same QRhi::endFrame abort as #15033. Uncertain because the fault is in Qt/driver code.",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -23847,7 +23856,7 @@
         "RimStatisticsContourMap::onComputeStatisticsClicked"
       ],
       "signature_id": "d0749b45d4a8",
-      "status": "new",
+      "status": "no-fix-found",
       "top_frame": "caf::ProgressInfoStatic::processEventsIfPossible",
       "weeks": {
         "2026-12-18": {
@@ -25903,7 +25912,12 @@
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
-      "pr": null,
+      "pr": {
+        "branch": "crash-triage-2026-12-19",
+        "number": 15402,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15402"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -25928,7 +25942,7 @@
         "caf::PdmUiEditorHandle::updateUi"
       ],
       "signature_id": "e38a3df25ec1",
-      "status": "new",
+      "status": "pr-open",
       "top_frame": "std::vector<std::pair<caf::PdmFieldCapability*, bool>, std::allocator<std::pair<caf::PdmFieldCapability*, bool> > >::size",
       "weeks": {
         "2026-12-18": {
