@@ -2974,10 +2974,11 @@
       }
     },
     "167ae9f4735f": {
-      "fix_commit": "fcaf62dae5b4b01798f56d1cde910ddd23a1e3f8",
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
       "fix_shipped": {
         "2026.11.1": true
       },
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
@@ -2988,7 +2989,7 @@
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -3017,7 +3018,7 @@
         "RimEclipseResultDefinitionTools::updateLegendForFlowDiagnostics"
       ],
       "signature_id": "167ae9f4735f",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "RigFlowDiagResults::calculateDerivedResult",
       "weeks": {
         "2026-06-12": {
@@ -3683,12 +3684,13 @@
       }
     },
     "1a992e729555": {
-      "fix_commit": "92e269ef4d3964790917bd37a58b462391c298d9",
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
       "fix_shipped": {
         "2026.06.1": true,
         "2026.09.0": true,
         "2026.11.1": true
       },
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": {
@@ -3699,7 +3701,7 @@
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -3729,7 +3731,7 @@
         "RiaImportEclipseCaseTools::openEclipseCasesFromFile"
       ],
       "signature_id": "1a992e729555",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "RifReaderEclipseOutput::loadAllGrids",
       "weeks": {
         "2026-04-29": {
@@ -5149,13 +5151,15 @@
       }
     },
     "25f92bcf76b6": {
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -5190,7 +5194,7 @@
         "caf::PdmXmlObjectHandle::setupBeforeSaveRecursively"
       ],
       "signature_id": "25f92bcf76b6",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "RigEclipseResultInfo::needsToBeStored",
       "weeks": {
         "2026-12-18": {
@@ -6073,13 +6077,15 @@
       }
     },
     "2fafbfa390e6": {
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -6105,7 +6111,7 @@
         "caf::CmdUiCommandSystemImpl::fieldChangedCommand"
       ],
       "signature_id": "2fafbfa390e6",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "RimWellConnectivityTable::syncSelectedInjectorsFromProducerSelection",
       "weeks": {
         "2026-12-18": {
@@ -17164,13 +17170,15 @@
       }
     },
     "93ed8c2daae6": {
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -17194,7 +17202,7 @@
         "Rim3dView::createDisplayModelAndRedraw"
       ],
       "signature_id": "93ed8c2daae6",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "RimSurface::surfaceData",
       "weeks": {
         "2026-12-18": {
@@ -23500,13 +23508,15 @@
       }
     },
     "ccc9bb63a709": {
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -23535,7 +23545,7 @@
         "RiaGrpcPdmObjectService::UpdateExistingPdmObject"
       ],
       "signature_id": "ccc9bb63a709",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "cvf::Camera::setProjectionAsOrtho",
       "weeks": {
         "2026-12-18": {
@@ -25909,13 +25919,15 @@
       }
     },
     "e38a3df25ec1": {
+      "fix_commit": "f9ac9dfe8c811b80ad26126a59a222605430fa2a",
+      "fixed_in": "2026.11.2-dev.01",
       "last_updated": "2026-12-19",
       "notes": "",
       "opm_issue": null,
       "pr": {
         "branch": "crash-triage-2026-12-19",
         "number": 15402,
-        "state": "OPEN",
+        "state": "MERGED",
         "url": "https://github.com/OPM/ResInsight/pull/15402"
       },
       "representative_stack": [
@@ -25942,7 +25954,7 @@
         "caf::PdmUiEditorHandle::updateUi"
       ],
       "signature_id": "e38a3df25ec1",
-      "status": "pr-open",
+      "status": "resolved",
       "top_frame": "std::vector<std::pair<caf::PdmFieldCapability*, bool>, std::allocator<std::pair<caf::PdmFieldCapability*, bool> > >::size",
       "weeks": {
         "2026-12-18": {
